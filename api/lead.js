@@ -5,11 +5,6 @@ const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
 const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 
-function verifyInitData(initData) {
-  if (!BOT_TOKEN || !initData) return null;
-  const { createHmac, timingSafeEqual } = awaitlessCrypto;
-}
-
 async function telegram(method, payload) {
   const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
     method: "POST",
