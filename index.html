@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="БСС — демонтаж, полы и отделочные работы. Своя бригада, собственный инструмент.">
+<title>БСС — строительные работы</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#111;--panel:#1b1b1a;--paper:#f0eee8;--muted:#a5a39d;--line:rgba(255,255,255,.13);--orange:#f36b36;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:auto;padding:0 20px 46px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:900;letter-spacing:.13em}.brand small{display:block;font-size:8px;letter-spacing:.17em;color:var(--muted);font-weight:600;margin-top:3px}.status{font-size:10px;letter-spacing:.12em;color:#b9b8b2}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#79b78a;margin-right:7px;vertical-align:1px}.hero{padding:42px 0 34px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--orange);font-weight:800}.hero h1{font-size:clamp(42px,10vw,76px);line-height:.96;letter-spacing:-.075em;margin:18px 0 18px;font-weight:850}.hero h1 span{color:var(--orange)}.lead{max-width:470px;color:#c0beb8;font-size:15px;line-height:1.55}.hero-meta{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap}.meta{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.meta b{display:block;color:var(--paper);font-size:12px;margin-bottom:5px;letter-spacing:0}.hero-visual{height:170px;border:1px solid var(--line);border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(120deg,#282725,#151515 60%,#32241e)}.hero-visual:before{content:"";position:absolute;inset:-40% -10%;background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.055) 35px 36px);transform:skewY(-7deg)}.hero-visual:after{content:"BSS / 01";position:absolute;right:18px;bottom:15px;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.6)}.hero-visual strong{position:absolute;left:20px;bottom:18px;font-size:clamp(22px,6vw,36px);letter-spacing:-.06em}.section{padding:34px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:20px}.section h2{font-size:28px;letter-spacing:-.06em;margin:8px 0 0}.section-note{font-size:10px;color:var(--muted);letter-spacing:.08em;text-align:right}.services{display:grid;grid-template-columns:1fr 1fr;gap:9px}.service{background:var(--panel);border:1px solid var(--line);padding:17px 15px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}.service:active{border-color:var(--orange)}.service-num{color:var(--orange);font-size:10px;letter-spacing:.12em}.service h3{font-size:18px;line-height:1.1;margin:18px 0 7px;letter-spacing:-.045em}.service p{margin:0;color:var(--muted);font-size:11px;line-height:1.4}.service .arrow{align-self:flex-end;color:var(--orange);font-size:20px}.cases{display:grid;gap:9px}.case{border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:44px 1fr;gap:12px}.case-no{font-size:11px;color:var(--orange);letter-spacing:.1em}.case h3{font-size:15px;margin:0 0 6px}.case p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.principle{padding:16px;background:#1a1a19;border:1px solid var(--line)}.principle b{display:block;font-size:14px;margin-bottom:5px}.principle span{font-size:11px;color:var(--muted);line-height:1.4}.formbox{background:var(--paper);color:#171717;padding:20px;border-radius:3px}.formbox .eyebrow{color:#c44f25}.formbox h2{font-size:31px;line-height:1;margin:10px 0 9px}.formbox>p{font-size:12px;color:#62615d;line-height:1.5;margin:0 0 20px}.field{margin:0 0 13px}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#65635e;margin-bottom:7px;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid #d2d0c9;background:#fff;color:#161616;padding:13px 12px;border-radius:2px;outline:none;font-size:14px}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#171717}.submit{width:100%;background:#171717;color:#fff;border:0;padding:16px;font-weight:800;font-size:12px;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}.submit:disabled{opacity:.55}.hint{font-size:10px;color:#777;margin-top:10px;line-height:1.45}.notice{display:none;margin-top:12px;padding:12px;background:#e1e9df;color:#24402a;font-size:12px;line-height:1.45}.notice.error{background:#f3dfd9;color:#7a2d1d}.footer{padding:25px 0 5px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.08em}.footer b{color:var(--paper)}.filelabel{display:block;padding:13px;border:1px dashed #aaa;background:rgba(255,255,255,.55);font-size:12px;color:#4f4e4a}.filelabel input{display:none}.telegram-only{font-size:10px;color:#777;margin-top:8px}@media(min-width:650px){.hero{padding-top:58px}.hero-visual{height:210px}.services{grid-template-columns:repeat(3,1fr)}.service{min-height:160px}.cases{grid-template-columns:1fr 1fr}.wrap{padding-left:28px;padding-right:28px}}@media(max-width:380px){.wrap{padding-left:15px;padding-right:15px}.hero-meta{gap:14px}.section h2{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">БСС<small>CONSTRUCTION / FINISHING</small></div><div class="status"><i class="dot"></i>НА СВЯЗИ</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">01 / СТРОИТЕЛЬНЫЕ РАБОТЫ</div>
+<h1>ДЕЛАЕМ.<br><span>ОТВЕЧАЕМ.</span></h1>
+<p class="lead">Демонтаж, устройство полов и отделка частных и коммерческих объектов. Своя бригада. Собственный инструмент. Работа напрямую.</p>
+<div class="hero-meta"><div class="meta"><b>01 / Команда</b>Своя бригада</div><div class="meta"><b>02 / Подход</b>Без посредников</div><div class="meta"><b>03 / География</b>Москва и МО</div></div>
+</section>
+<div class="hero-visual"><strong>ОТ ЗАДАЧИ — К РЕЗУЛЬТАТУ.</strong></div>
+<section class="section" id="services"><div class="section-head"><div><div class="eyebrow">02 / ЧТО ДЕЛАЕМ</div><h2>НАПРАВЛЕНИЯ</h2></div><div class="section-note">ВЫБЕРИТЕ<br>УСЛУГУ</div></div>
+<div class="services">
+<div class="service" data-service="Демонтаж"><div class="service-num">01 / DEMOLITION</div><div><h3>Демонтаж</h3><p>Стяжка, стены, перегородки, отделка.</p></div><div class="arrow">↗</div></div>
+<div class="service" data-service="Укладка ламината"><div class="service-num">02 / FLOORING</div><div><h3>Укладка ламината</h3><p>Подготовка основания и монтаж.</p></div><div class="arrow">↗</div></div>
+<div class="service" data-service="Наливные полы"><div class="service-num">03 / LEVELING</div><div><h3>Наливные полы</h3><p>Подготовка и выравнивание основания.</p></div><div class="arrow">↗</div></div>
+<div class="service" data-service="Отделочные работы"><div class="service-num">04 / FINISHING</div><div><h3>Отделка</h3><p>Штукатурка, шпаклевка, покраска.</p></div><div class="arrow">↗</div></div>
+<div class="service" data-service="Электромонтаж"><div class="service-num">05 / ELECTRIC</div><div><h3>Электромонтаж</h3><p>Монтажные и сопутствующие работы.</p></div><div class="arrow">↗</div></div>
+<div class="service" data-service="Другая задача"><div class="service-num">06 / OTHER</div><div><h3>Другая задача</h3><p>Обсудим состав и объем работ.</p></div><div class="arrow">↗</div></div>
+</div></section>
+<section class="section" id="portfolio"><div class="section-head"><div><div class="eyebrow">03 / ОПЫТ</div><h2>ВЫПОЛНЕННЫЕ ОБЪЕКТЫ</h2></div><div class="section-note">ИЗ ПОРТФОЛИО<br>БСС</div></div>
+<div class="cases">
+<div class="case"><div class="case-no">01</div><div><h3>Курская / офис LADA</h3><p>Демонтаж старой отделки, восстановление оконных элементов, окраска и декоративные детали.</p></div></div>
+<div class="case"><div class="case-no">02</div><div><h3>ВДНХ / павильон «Нефть»</h3><p>Демонтаж отделки колонн и подготовка поверхностей.</p></div></div>
+<div class="case"><div class="case-no">03</div><div><h3>Поликлиника №7 / Серпухов</h3><p>Удаление поврежденной штукатурки после подтопления, обработка бетонных стен.</p></div></div>
+<div class="case"><div class="case-no">04</div><div><h3>Санкт-Петербург / 300 м²</h3><p>Демонтаж цементной стяжки толщиной около 15 см.</p></div></div>
+<div class="case"><div class="case-no">05</div><div><h3>Кирпичные перегородки / 450 м²</h3><p>Демонтаж за 4 дня, вынос и организация удаления строительного мусора.</p></div></div>
+</div>
+<p class="hint" style="color:#85837d">Описания основаны на выполненных объектах. Фотогалерею реальных работ добавим отдельно.</p>
+</section>
+<section class="section"><div class="eyebrow">04 / ПРИНЦИПЫ</div><h2 style="margin-bottom:18px">ПРЯМО И ПО ДЕЛУ</h2><div class="principles">
+<div class="principle"><b>Своя бригада</b><span>Работы выполняют наши специалисты.</span></div>
+<div class="principle"><b>Свой инструмент</b><span>Не перекладываем организацию на заказчика.</span></div>
+<div class="principle"><b>Прямой контакт</b><span>Без перепродажи заявок и посредников.</span></div>
+<div class="principle"><b>Понятный расчет</b><span>Обсуждаем объем, технологию и стоимость.</span></div>
+</div></section>
+<section class="section" id="request"><div class="formbox">
+<div class="eyebrow">05 / НОВЫЙ ПРОЕКТ</div><h2>РАССКАЖИТЕ<br>О ЗАДАЧЕ.</h2><p>Оставьте контакты и краткое описание. Мы свяжемся с вами, уточним детали и обсудим следующий шаг.</p>
+<form id="leadForm">
+<div class="field"><label for="name">Как к вам обращаться *</label><input id="name" name="name" autocomplete="name" placeholder="Ваше имя" required maxlength="80"></div>
+<div class="field"><label for="phone">Телефон *</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required maxlength="30"></div>
+<div class="field"><label for="service">Какая работа нужна *</label><select id="service" name="service" required><option value="">Выберите направление</option><option>Демонтаж</option><option>Укладка ламината</option><option>Наливные полы</option><option>Отделочные работы</option><option>Электромонтаж</option><option>Другая задача</option></select></div>
+<div class="field"><label for="address">Где находится объект</label><input id="address" name="address" placeholder="Город, район или адрес" maxlength="160"></div>
+<div class="field"><label for="details">Описание задачи</label><textarea id="details" name="details" placeholder="Площадь, объем, состояние основания, сроки и другие детали" maxlength="2000"></textarea></div>
+<div class="field"><label>Фотографии объекта</label><label class="filelabel">＋ Прикрепить до 3 фотографий<input id="photos" type="file" accept="image/*" multiple></label><div class="telegram-only" id="fileHint">Фотографии помогут точнее оценить задачу.</div></div>
+<button class="submit" id="submitBtn" type="submit"><span>ОТПРАВИТЬ ЗАЯВКУ</span><span>↗</span></button>
+<div class="notice" id="notice"></div>
+</form>
+</div></section>
+</main>
+<footer class="footer"><div><b>БСС</b><br>CONSTRUCTION / FINISHING</div><div style="text-align:right">МОСКВА И МО<br>© 2026</div></footer>
+</div>
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#111111"); tg.setBackgroundColor("#111111"); } catch(e) {} }
+const form = document.getElementById("leadForm");
+const serviceSelect = document.getElementById("service");
+const notice = document.getElementById("notice");
+const submitBtn = document.getElementById("submitBtn");
+document.querySelectorAll(".service").forEach(card => card.addEventListener("click", () => { serviceSelect.value = card.dataset.service; document.getElementById("request").scrollIntoView({behavior:"smooth"}); }));
+document.getElementById("photos").addEventListener("change", e => { const n=e.target.files.length; document.getElementById("fileHint").textContent=n ? "Выбрано фотографий: "+Math.min(n,3) : "Фотографии помогут точнее оценить задачу."; });
+function showNotice(message,error=false){notice.style.display="block";notice.className=error?"notice error":"notice";notice.textContent=message;}
+function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1500/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.72).split(",")[1]);};img.src=reader.result;};reader.readAsDataURL(file);});}
+form.addEventListener("submit",async e=>{e.preventDefault();notice.style.display="none";const initData=tg?.initData||"";if(!initData){showNotice("Откройте приложение через Telegram-бота БСС, чтобы отправить заявку.",true);return;}submitBtn.disabled=true;submitBtn.querySelector("span").textContent="ОТПРАВЛЯЕМ…";try{const files=Array.from(document.getElementById("photos").files).slice(0,3);const photos=[];for(const f of files){if(!f.type.startsWith("image/"))continue;photos.push({name:f.name,data:await compressImage(f)});}const payload={initData,customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),service:serviceSelect.value,address:document.getElementById("address").value.trim(),details:document.getElementById("details").value.trim(),photos};const response=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось отправить заявку");form.reset();document.getElementById("fileHint").textContent="Фотографии помогут точнее оценить задачу.";showNotice("Заявка №"+result.id+" отправлена. Мы свяжемся с вами для уточнения деталей.");if(tg)tg.HapticFeedback?.notificationOccurred("success");}catch(err){showNotice(err.message||"Ошибка отправки. Попробуйте ещё раз.",true);}finally{submitBtn.disabled=false;submitBtn.querySelector("span").textContent="ОТПРАВИТЬ ЗАЯВКУ";}});
+</script>
+</body></html>
