@@ -53,6 +53,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .project-admin-list{display:grid;gap:9px;margin:12px 0 30px}.project-admin-item{display:flex;align-items:center;gap:11px;background:var(--paper);padding:11px;border:1px solid rgba(82,70,53,.06);border-radius:17px}.project-admin-cover{width:62px;height:62px;border-radius:12px;object-fit:cover;background:#eee8df;flex:none}.project-admin-info{min-width:0;flex:1}.project-admin-info b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-admin-info small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.project-admin-actions{display:flex;gap:5px}.project-admin-actions button{border:1px solid var(--line);border-radius:10px;background:#f8f5ef;padding:8px 9px;font-size:10px;font-weight:750}.project-admin-actions .danger{color:#9a4c42}
 @media(max-width:520px){.project-editor{padding:14px}.field-grid{grid-template-columns:1fr}.media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-admin-item{gap:8px}.project-admin-cover{width:52px;height:52px}.project-admin-actions button{padding:8px 7px}}
 
+
+.review-admin-list{display:grid;gap:9px;margin:12px 0 25px}
+.review-admin-item{padding:14px;border:1px solid rgba(255,255,255,.95);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f0ece4);box-shadow:0 7px 15px rgba(67,55,39,.06),inset 0 1px 0 #fff}
+.review-admin-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.review-admin-top b{font-size:12px}.review-admin-stars{color:#bd8420;letter-spacing:1px;font-size:12px}.review-admin-item p{font-size:11px;line-height:1.5;color:#625b50;margin:10px 0}.review-admin-meta{font-size:9px;color:#91887b}.review-admin-actions{display:flex;gap:7px;margin-top:10px}.review-admin-actions button{border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:9px 12px;background:linear-gradient(145deg,#fffefa,#eee9df);font-size:10px;font-weight:800;box-shadow:0 3px 7px rgba(67,55,39,.06)}.review-admin-actions .approve{background:linear-gradient(145deg,#e6efdf,#d5e5ce);color:#3f5b3b}.review-admin-actions .danger{color:#98483e}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">БСС</div><div><div class="eyebrow">BSS / CONTROL</div><h1>Панель управления</h1></div></div><button class="btn hide" id="logout">Выйти ↗</button></header>
 <section class="login" id="login"><div class="eyebrow">ЗАКРЫТЫЙ ДОСТУП</div><h2>Вход администратора</h2><p>Панель заявок БСС. Доступ только по паролю.</p><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль администратора" required><button>ВОЙТИ В ПАНЕЛЬ →</button></form><div class="error" id="loginError"></div></section>
@@ -81,6 +85,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   </form>
 </div>
 <div class="project-admin-list" id="projectList"><div class="loading">Загружаем портфолио…</div></div>
+<section class="section-head" style="margin-top:30px"><h2>Отзывы клиентов</h2><button class="btn" id="refreshReviews" type="button">Обновить</button></section>
+<div class="review-admin-list" id="reviewAdminList"><div class="loading">Загружаем отзывы…</div></div>
 <div class="list" id="requests"><div class="loading">Загружаем заявки…</div></div>
 </main></div>
 <script>document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
@@ -153,9 +159,19 @@ function render(){
  $("requests").querySelectorAll(".item").forEach(card=>{card.addEventListener("click",e=>{if(e.target.closest(".details"))return;card.classList.toggle("open");});card.querySelector("[data-status]").addEventListener("change",async e=>{try{const result=await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"status",id:card.dataset.id,status:e.target.value})});const idx=requests.findIndex(r=>r.id===card.dataset.id);if(idx>=0)requests[idx]=result.item;render();}catch(err){alert(err.message);}});});
 }
 async function load(){ $("requests").innerHTML='<div class="loading">Загружаем заявки…</div>';try{const d=await api("/api/admin?action=list");requests=d.requests||[];showDashboard();render();await loadProjects();}catch(e){if(/вход|сессия/i.test(e.message))showLogin();else $("requests").innerHTML='<div class="empty">'+esc(e.message)+'</div>';}}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;button.textContent="ПРОВЕРЯЕМ…";try{await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"login",password:$("password").value})});$("password").value="";await load();}catch(err){showLogin(err.message);}finally{button.disabled=false;button.textContent="ВОЙТИ В ПАНЕЛЬ →";}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;button.textContent="ПРОВЕРЯЕМ…";try{await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"login",password:$("password").value})});$("password").value="";await load();\nloadReviewsAdmin();}catch(err){showLogin(err.message);}finally{button.disabled=false;button.textContent="ВОЙТИ В ПАНЕЛЬ →";}});
 $("logout").addEventListener("click",async()=>{try{await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"logout"})});}finally{showLogin();}});
 $("refresh").addEventListener("click",load);
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;$("filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
 load();
+
+async function loadReviewsAdmin(){
+ const box=$("reviewAdminList");if(!box)return;box.innerHTML='<div class="loading">Загружаем отзывы…</div>';
+ try{const d=await api("/api/admin?action=reviews");const items=d.reviews||[];if(!items.length){box.innerHTML='<div class="empty">Отзывов пока нет.</div>';return;}
+ box.innerHTML=items.map(r=>'<article class="review-admin-item" data-review-id="'+esc(r.id)+'"><div class="review-admin-top"><b>'+esc(r.name)+'</b><span class="review-admin-stars">'+("★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating)))+'</span></div><p>'+esc(r.text)+'</p><div class="review-admin-meta">'+date(r.createdAt)+' · '+(r.published?"Опубликован":"Ожидает проверки")+'</div><div class="review-admin-actions">'+(r.published?'<button data-review-hide>Снять с публикации</button>':'<button class="approve" data-review-approve>Опубликовать</button>')+'<button class="danger" data-review-delete>Удалить</button></div></article>').join("");
+ box.querySelectorAll("[data-review-approve],[data-review-hide]").forEach(b=>b.addEventListener("click",async()=>{const card=b.closest("[data-review-id]");try{await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"review-moderate",id:card.dataset.reviewId,published:b.hasAttribute("data-review-approve")})});await loadReviewsAdmin();}catch(e){alert(e.message);}}));
+ box.querySelectorAll("[data-review-delete]").forEach(b=>b.addEventListener("click",async()=>{const card=b.closest("[data-review-id]");if(!confirm("Удалить этот отзыв без возможности восстановления?"))return;try{await api("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"review-delete",id:card.dataset.reviewId})});await loadReviewsAdmin();}catch(e){alert(e.message);}}));
+ }catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
+}
+$("refreshReviews")?.addEventListener("click",loadReviewsAdmin);
 </script></body></html>
