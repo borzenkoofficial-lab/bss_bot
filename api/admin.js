@@ -49,7 +49,7 @@ async function getRequests() {
   for (let page = 0; page < 10; page++) {
     const result = await list({ prefix: "requests/", limit: 100, cursor, token: BLOB_TOKEN });
     for (const blob of result.blobs || []) {
-      if (!blob.pathname.endsWith(".json") || blob.pathname.includes("/")) continue;
+      if (!/^requests\\/[A-F0-9]{8}\\.json$/.test(blob.pathname)) continue;
       try {
         const item = await readJson(blob.pathname);
         if (item?.id) requests.push(item);
