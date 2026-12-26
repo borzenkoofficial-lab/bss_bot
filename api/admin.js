@@ -109,12 +109,17 @@ export default async function handler(req, res) {
       const status = String(body.status || "");
       if (!/^[0-9a-f-]{36}$/.test(id) || !STATUSES.has(status)) return res.status(400).json({ ok: false, error: "Некорректный статус." });
       const result = await query(
-        `update public.requests set status=$2, updated_at=now() where id=$1
-         returning id, display_id, customer_name, phone, email, service, address, details, status, source, created_at, updated_at`,
+        "update public.requests set status=$2, updated_at=now() where id=$1 returning id",
         [id, status]
       );
       if (!result.rows[0]) return res.status(404).json({ ok: false, error: "Заявка не найдена." });
-      return res.status(200).json({ ok: true, item: shape(result.rows[0]) });
+      const refreshed = await query(
+        `select r.*, coalesce(json_agg(json_build_object('pathname',p.storage_path,'contentType',p.content_type)) filter (where p.id is not null),'[]'::json) as photos
+         from public.requests r left join public.request_photos p on p.request_id=r.id
+         where r.id=$1 group by r.id`,
+        [id]
+      );
+      return res.status(200).json({ ok: true, item: shape(refreshed.rows[0]) });
     }
     return res.status(400).json({ ok: false, error: "Неизвестное действие." });
   }
