@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { list, put } from "@vercel/blob";
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
 const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 const API = BOT_TOKEN ? `https://api.telegram.org/bot${BOT_TOKEN}` : null;
@@ -133,6 +133,13 @@ async function sendAdminRequest(request) {
     text: formatRequest(request),
     reply_markup: requestKeyboard(request),
   });
+  for (const photo of request.photos || []) {
+    await telegram("sendPhoto", {
+      chat_id: ADMIN_CHAT_ID,
+      photo,
+      caption: `Фото к заявке №${request.id}`,
+    });
+  }
 }
 
 async function showAdminList(chatId, filter) {
@@ -290,7 +297,16 @@ async function handleCallback(query) {
 }
 
 export default async function handler(req, res) {
-  if (req.method === "GET") return res.status(200).send("BSS Telegram bot is running");
+  if (req.method === "GET") {
+    return res.status(200).json({
+      service: "BSS Telegram bot",
+      status: "deployed",
+      telegramTokenConfigured: Boolean(BOT_TOKEN),
+      adminConfigured: Boolean(ADMIN_CHAT_ID),
+      storageConfigured: Boolean(BLOB_TOKEN),
+      webhookReady: Boolean(BOT_TOKEN && ADMIN_CHAT_ID && BLOB_TOKEN),
+    });
+  }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
   if (!BOT_TOKEN) return res.status(500).json({ ok: false, error: "BOT_TOKEN is not configured" });
 
