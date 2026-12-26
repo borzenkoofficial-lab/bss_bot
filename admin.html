@@ -101,8 +101,8 @@ $("projectFiles").addEventListener("change",e=>{
   for(const file of files){
     const isImage=file.type.startsWith("image/"),isVideo=file.type.startsWith("video/");
     if(!isImage&&!isVideo){alert("Поддерживаются только фотографии и видео.");continue;}
-    const max=isVideo?100*1024*1024:20*1024*1024;
-    if(file.size>max){alert(isVideo?"Видео должно быть не больше 100 МБ.":"Фото должно быть не больше 20 МБ.");continue;}
+    const max=isVideo?50*1024*1024:20*1024*1024;
+    if(file.size>max){alert(isVideo?"Видео должно быть не больше 50 МБ.":"Фото должно быть не больше 20 МБ.");continue;}
     draftMedia.push({file,kind:isVideo?"video":"image",url:URL.createObjectURL(file),name:file.name,type:file.type});
   }
   e.target.value="";renderMedia();
