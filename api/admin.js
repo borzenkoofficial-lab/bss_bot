@@ -78,7 +78,7 @@ export default async function handler(req,res) {
     }
     if(body.action==="logout"){clearSession(res);return res.status(200).json({ok:true});}
     if(!validSession(req))return res.status(401).json({ok:false,error:"Сессия истекла. Войдите снова."});
-    if(body.action==="status") {
+    if(body.action==="review-moderate") {\n      const id=String(body.id||""),published=body.published===true;\n      if(!/^[0-9a-f-]{36}$/i.test(id))return res.status(400).json({ok:false,error:"Некорректный отзыв."});\n      const result=await query("update public.reviews set published=$2 where id=$1 returning id",[id,published]);\n      if(!result.rows[0])return res.status(404).json({ok:false,error:"Отзыв не найден."});\n      return res.status(200).json({ok:true});\n    }\n    if(body.action==="review-delete") {\n      const id=String(body.id||"");if(!/^[0-9a-f-]{36}$/i.test(id))return res.status(400).json({ok:false,error:"Некорректный отзыв."});\n      const result=await query("delete from public.reviews where id=$1 returning id",[id]);if(!result.rows[0])return res.status(404).json({ok:false,error:"Отзыв не найден."});return res.status(200).json({ok:true});\n    }\n    if(body.action==="status") {
       const id=String(body.id||""),status=String(body.status||"");
       if(!/^[0-9a-f-]{36}$/.test(id)||!STATUSES.has(status))return res.status(400).json({ok:false,error:"Некорректный статус."});
       const result=await query("update public.requests set status=$2,updated_at=now() where id=$1 returning id",[id,status]);
@@ -139,7 +139,7 @@ export default async function handler(req,res) {
     try{return res.status(200).json({ok:true,requests:await getRequests()});}
     catch(error){console.error("Admin list failed:",error);return res.status(500).json({ok:false,error:"Не удалось загрузить заявки."});}
   }
-  if(req.method==="GET"&&action==="projects") {
+  if(req.method==="GET"&&action==="reviews") {\n    if(!validSession(req))return res.status(401).json({ok:false,error:"Требуется вход."});\n    try{const result=await query("select id,reviewer_name,rating,body,published,created_at from public.reviews order by published asc,created_at desc limit 200");return res.status(200).json({ok:true,reviews:result.rows.map(r=>({id:r.id,name:r.reviewer_name,rating:r.rating,text:r.body,published:r.published,createdAt:r.created_at}))});}\n    catch(error){console.error("Reviews admin list failed:",error);return res.status(500).json({ok:false,error:"Не удалось загрузить отзывы."});}\n  }\n  if(req.method==="GET"&&action==="projects") {
     if(!validSession(req))return res.status(401).json({ok:false,error:"Требуется вход."});
     try{return res.status(200).json({ok:true,projects:await getProjects()});}
     catch(error){console.error("Projects list failed:",error);return res.status(500).json({ok:false,error:"Не удалось загрузить объекты."});}
