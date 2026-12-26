@@ -4,10 +4,16 @@ const { Pool } = pg;
 let pool;
 
 export function getPool() {
-  const connectionString = process.env.POSTGRESQL_POSTGRES_URL_NON_POOLING
+  const rawConnectionString = process.env.POSTGRESQL_POSTGRES_URL_NON_POOLING
     || process.env.POSTGRESQL_POSTGRES_URL
     || process.env.DATABASE_URL;
-  if (!connectionString) throw new Error("Supabase PostgreSQL connection is not configured.");
+  if (!rawConnectionString) throw new Error("Supabase PostgreSQL connection is not configured.");
+  const parsedConnectionString = new URL(rawConnectionString);
+  parsedConnectionString.searchParams.delete("sslmode");
+  parsedConnectionString.searchParams.delete("sslrootcert");
+  parsedConnectionString.searchParams.delete("sslcert");
+  parsedConnectionString.searchParams.delete("sslkey");
+  const connectionString = parsedConnectionString.toString();
   if (!pool) {
     pool = new Pool({
       connectionString,
