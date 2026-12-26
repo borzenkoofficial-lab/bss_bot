@@ -291,6 +291,52 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 @media(max-width:370px){.app{padding-left:14px;padding-right:14px}.cards{gap:8px}.service{min-height:140px;padding:12px}.top{padding-top:14px}.dispatch-shell{padding:9px}.dispatch-clock{font-size:clamp(25px,8vw,33px)}}
 @media(prefers-reduced-motion:reduce){.round,.primary,.submit,.service,.project,.screen.active{transition:none!important;animation:none!important}}
 
+
+/* SERVICE + PORTFOLIO — screen-level composition */
+.service-screen-hero{position:relative;overflow:hidden;padding:22px 20px 17px;border-radius:26px;background:linear-gradient(135deg,#e5dcf2 0%,#d9cfee 58%,#d1c5e8 100%);border:1px solid rgba(255,255,255,.62);box-shadow:0 12px 28px rgba(76,62,99,.09),inset 0 1px 0 rgba(255,255,255,.72)}
+.service-screen-hero:after{content:"";position:absolute;width:145px;height:145px;right:-42px;top:-48px;border:24px solid rgba(255,255,255,.24);border-radius:50%;pointer-events:none}
+.service-screen-hero h2{position:relative;z-index:1;max-width:275px;margin:12px 0 8px;font-size:29px;line-height:1.02;letter-spacing:-.065em}
+.service-screen-hero p{position:relative;z-index:1;max-width:300px;margin:0;color:#575164;font-size:12px;line-height:1.5}
+.service-hero-foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.service-hero-foot span{padding:7px 10px;border:1px solid rgba(255,255,255,.58);border-radius:20px;background:rgba(255,254,250,.48);font-size:9px;color:#514b5d}
+.service-hero-foot b{font-size:11px;color:#302b20}
+.service-section-head{margin-top:27px}
+.service-count{font-size:10px;color:#898277;font-weight:750;letter-spacing:.08em}
+#services .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;align-items:stretch;gap:10px}
+#services .service-grid>.service{min-width:0;min-height:150px;grid-column:auto!important;grid-row:auto!important}
+#services .service-grid>.service:nth-child(1),#services .service-grid>.service:nth-child(4){grid-column:span 2!important;min-height:132px}
+#services .service-grid>.service:nth-child(2),#services .service-grid>.service:nth-child(3){min-height:166px}
+#services .service-grid>.service:nth-child(n+5){min-height:142px}
+#services .service-grid>.service.soon{opacity:.86}
+#projects .portfolio-heading{padding:19px;border-radius:24px;background:linear-gradient(145deg,#fffefa,#f0ece4);border:1px solid rgba(82,70,53,.06);box-shadow:0 9px 24px rgba(57,48,35,.045),inset 0 1px 0 #fff}
+#projects .portfolio-heading h2{margin:9px 0 7px;font-size:27px;line-height:1.02;letter-spacing:-.06em}
+#projects .portfolio-intro{max-width:340px;margin:0;font-size:11px;line-height:1.5;color:#716b62}
+.portfolio-stats{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:17px;padding-top:14px;border-top:1px solid #e9e3d9}
+.portfolio-stats>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.portfolio-stats b{font-size:17px;letter-spacing:-.04em}
+.portfolio-stats>div+div b{font-size:10px;letter-spacing:.03em;padding-top:4px}
+.portfolio-stats span{font-size:9px;line-height:1.35;color:#827b70}
+.portfolio-filters{display:flex;gap:7px;overflow-x:auto;padding:16px 1px 4px;scrollbar-width:none}
+.portfolio-filters::-webkit-scrollbar{display:none}
+.portfolio-filter{flex:0 0 auto;border:1px solid #e5ded3;border-radius:22px;background:rgba(255,254,250,.82);padding:9px 13px;color:#6b655c;font-size:10px;font-weight:700;white-space:nowrap}
+.portfolio-filter.active{background:#292823;border-color:#292823;color:#fff;box-shadow:0 4px 10px rgba(41,40,35,.14)}
+.portfolio-result-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 1px 10px;color:#777168;font-size:9px}
+.portfolio-result-line span:last-child{font-size:8px;color:#9a9388}
+.portfolio-result-line b{color:#5f586b}
+#projects .gallery-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;align-items:stretch;gap:9px}
+#projects .gallery-list>.project{min-width:0;min-height:100%;margin:0}
+#projects .gallery-list>.project[hidden]{display:none!important}
+#projects .gallery-list>.project-photo .project-cover{aspect-ratio:1.12/1}
+#projects .gallery-list>.project-photo:nth-child(3n) .project-cover{aspect-ratio:1.12/1}
+#projects .gallery-list>.project-text{min-height:110px;padding:12px;border:1px solid rgba(82,70,53,.06);border-radius:17px;background:#fffefa;box-shadow:0 4px 14px rgba(57,48,35,.035);gap:9px}
+#projects .gallery-list>.project-text h3{font-size:11px;line-height:1.25}
+#projects .gallery-list>.project-text p{font-size:9px;line-height:1.4}
+#projects .gallery-list>.project-text .project-icon{width:37px;height:37px;border-radius:12px;flex:0 0 37px}
+#projects .gallery-list>.project-text .project-icon svg{width:19px;height:19px}
+#projects .contact-card{margin-top:22px}
+@media(max-width:380px){.app{padding-left:16px;padding-right:16px}#services .service-grid{gap:8px}#services .service-grid>.service{padding:12px}#services .service-grid>.service h3{font-size:18px}#projects .gallery-list{gap:7px}.portfolio-filter{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.portfolio-filter{transition:none}}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
@@ -333,7 +379,11 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <div class="contact-card"><div class="eyebrow">ЕСТЬ ЗАДАЧА?</div><h2>Обсудим ваш объект.</h2><p>Оставьте заявку — уточним детали и подготовим расчёт.</p><button class="primary" onclick="showScreen('request')"><span>Оставить заявку</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div>
 <div class="footer">БСС · МОСКВА И МО · СТРОИТЕЛЬНЫЕ РАБОТЫ</div>
 </section>
-<section class="screen" id="services"><button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button><div class="section-head"><div><div class="eyebrow">БСС / НАПРАВЛЕНИЯ</div><h2>Услуги</h2></div></div><div class="cards service-grid">
+<section class="screen" id="services">
+<button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button>
+<div class="service-screen-hero"><div class="eyebrow">БСС / НАПРАВЛЕНИЯ РАБОТ</div><h2>Работы для вашего объекта</h2><p>Своя команда и инструмент. Обсуждаем задачу напрямую, согласуем состав работ и стоимость до начала.</p><div class="service-hero-foot"><span><b>06</b> направлений</span><span>Москва и МО</span><span>Без посредников</span></div></div>
+<div class="section-head service-section-head"><div><div class="eyebrow">ВЫБЕРИТЕ ЗАДАЧУ</div><h2>Чем можем помочь</h2></div><span class="service-count">01—08</span></div>
+<div class="cards service-grid">
 <button class="service" onclick="chooseService('Демонтаж')"><span class="mini-tag">01</span><div><h3>Демонтаж</h3><p>Стяжка, стены, перегородки, отделка</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
 <button class="service" onclick="chooseService('Укладка ламината')"><span class="mini-tag">02</span><div><h3>Укладка ламината</h3><p>Подготовка основания и монтаж</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
 <button class="service" onclick="chooseService('Наливные полы')"><span class="mini-tag">03</span><div><h3>Наливные полы</h3><p>Выравнивание основания</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -343,14 +393,17 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <button class="service soon" type="button" disabled><span class="mini-tag">СКОРО</span><div><h3>Аренда инструмента</h3><p>Электроинструмент для строительных задач</p></div><span class="go">⌁</span></button>
 <button class="service soon soon-tech" type="button" disabled><span class="mini-tag">СКОРО</span><div><h3>Аренда техники</h3><p>Оборудование и техника для объекта</p></div><span class="go">⌁</span></button>
 </div></section>
-<section class="screen" id="projects"><button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button><div class="eyebrow">БСС / ПРАКТИКА</div><h2 style="margin:8px 0 7px;font-size:25px">Выполненные объекты</h2><p class="portfolio-intro">Реальные задачи, выполненные нашей командой. Открывайте карточки, чтобы посмотреть детали.</p>
+<section class="screen" id="projects"><button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button>
+<div class="portfolio-heading"><div class="eyebrow">БСС / ПРАКТИКА</div><h2>Выполненные объекты</h2><p class="portfolio-intro">Реальные задачи нашей команды. Откройте объект, чтобы посмотреть состав работ и фотографии.</p><div class="portfolio-stats"><div><b id="portfolioCount">06</b><span>объектов в портфолио</span></div><div><b>МОСКВА · МО</b><span>и другие города по договорённости</span></div></div></div>
+<div class="portfolio-filters" role="group" aria-label="Фильтр объектов"><button type="button" class="portfolio-filter active" data-portfolio-filter="all" aria-pressed="true" onclick="filterPortfolio('all')">Все объекты</button><button type="button" class="portfolio-filter" data-portfolio-filter="demolition" aria-pressed="false" onclick="filterPortfolio('demolition')">Демонтаж</button><button type="button" class="portfolio-filter" data-portfolio-filter="finishing" aria-pressed="false" onclick="filterPortfolio('finishing')">Отделка</button><button type="button" class="portfolio-filter" data-portfolio-filter="floors" aria-pressed="false" onclick="filterPortfolio('floors')">Полы</button></div>
+<div class="portfolio-result-line"><span id="portfolioResultLabel">Все выполненные объекты</span><span>Нажмите на карточку для деталей <b>↗</b></span></div>
 <div class="project-list gallery-list">
-<div class="project project-photo" data-case-index="5" data-photo="shop"><div class="project-cover"><img alt="Производственный цех — реальное фото объекта" loading="lazy"><span class="photo-chip">ОТДЕЛКА</span></div><div class="project-copy"><h3>Производственный цех</h3><p>Восстановление колонн, шпаклёвка и окраска</p><span class="project-more">Подробнее <b>↗</b></span></div></div>
-<div class="project project-photo" data-case-index="2" data-photo="clinic"><div class="project-cover"><img alt="Подвал поликлиники после демонтажа штукатурки" loading="lazy"><span class="photo-chip">ДЕМОНТАЖ</span></div><div class="project-copy"><h3>Поликлиника №7</h3><p>Серпухов · восстановление после подтопления</p><span class="project-more">Подробнее <b>↗</b></span></div></div>
-<div class="project project-text" data-case-index="0"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></div><div><h3>Курская · офис LADA</h3><p>Демонтаж старой отделки, восстановление оконных элементов, окраска и декоративные детали.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
-<div class="project project-text" data-case-index="1"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16"/><path d="M8 8h2m4 0h2M8 12h2m4 0h2M8 16h2m4 0h2"/></svg></div><div><h3>ВДНХ · павильон «Нефть»</h3><p>Демонтаж отделки колонн и подготовка поверхностей.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
-<div class="project project-text" data-case-index="3"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></div><div><h3>Санкт-Петербург · 300 м²</h3><p>Демонтаж цементной стяжки толщиной около 15 см.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
-<div class="project project-text" data-case-index="4"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Кирпичные перегородки · 450 м²</h3><p>Демонтаж за 4 дня, около 3000 мешков строительного мусора.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
+<div class="project project-photo" data-case-index="5" data-photo="shop" data-category="finishing"><div class="project-cover"><img alt="Производственный цех — реальное фото объекта" loading="lazy"><span class="photo-chip">ОТДЕЛКА</span></div><div class="project-copy"><h3>Производственный цех</h3><p>Восстановление колонн, шпаклёвка и окраска</p><span class="project-more">Подробнее <b>↗</b></span></div></div>
+<div class="project project-photo" data-case-index="2" data-photo="clinic" data-category="demolition"><div class="project-cover"><img alt="Подвал поликлиники после демонтажа штукатурки" loading="lazy"><span class="photo-chip">ДЕМОНТАЖ</span></div><div class="project-copy"><h3>Поликлиника №7</h3><p>Серпухов · восстановление после подтопления</p><span class="project-more">Подробнее <b>↗</b></span></div></div>
+<div class="project project-text" data-case-index="0" data-category="finishing"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></div><div><h3>Курская · офис LADA</h3><p>Демонтаж старой отделки, восстановление оконных элементов, окраска и декоративные детали.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
+<div class="project project-text" data-case-index="1" data-category="finishing"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16"/><path d="M8 8h2m4 0h2M8 12h2m4 0h2M8 16h2m4 0h2"/></svg></div><div><h3>ВДНХ · павильон «Нефть»</h3><p>Демонтаж отделки колонн и подготовка поверхностей.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
+<div class="project project-text" data-case-index="3" data-category="floors"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></div><div><h3>Санкт-Петербург · 300 м²</h3><p>Демонтаж цементной стяжки толщиной около 15 см.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
+<div class="project project-text" data-case-index="4" data-category="demolition"><div class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Кирпичные перегородки · 450 м²</h3><p>Демонтаж за 4 дня, около 3000 мешков строительного мусора.</p></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
 </div><div class="contact-card"><h2>Есть похожая задача?</h2><p>Расскажите о ней — обсудим условия и объём.</p><button class="primary" onclick="showScreen('request')"><span>Обсудить проект</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div></section>
 <section class="screen" id="profile">
 <button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button>
@@ -461,7 +514,7 @@ async function loadPublicProjects(){
       const media=Array.isArray(project.media)?project.media:[];
       const first=media[0];
       const idx=caseData.push({title:project.title,category:project.category||"ВЫПОЛНЕННЫЙ ОБЪЕКТ",facts:[project.area,project.location,...(project.facts||[])].filter(Boolean),description:project.description||project.summary,media})-1;
-      const makeCard=()=>{const card=document.createElement("article");card.className="project project-photo public-project";card.dataset.caseIndex=String(idx);const cover=first?(first.kind==="video"?'<video muted playsinline preload="metadata" src="'+escapeHtml(first.url)+'"></video>':'<img loading="lazy" alt="Фото объекта: '+escapeHtml(project.title)+'" src="'+escapeHtml(first.url)+'">'):'<div class="project-placeholder">БСС</div>';card.innerHTML='<div class="project-cover">'+cover+'<span class="photo-chip">'+escapeHtml(project.category||"ОБЪЕКТ")+'</span></div><div class="project-copy"><h3>'+escapeHtml(project.title)+'</h3><p>'+escapeHtml(project.summary||[project.area,project.location].filter(Boolean).join(" · ")||"Выполненный объект")+'</p><span class="project-more">Подробнее <b>↗</b></span></div>';return card;};
+      const makeCard=()=>{const card=document.createElement("article");card.className="project project-photo public-project";card.dataset.caseIndex=String(idx);card.dataset.category=portfolioCategory(project.category||"");const cover=first?(first.kind==="video"?'<video muted playsinline preload="metadata" src="'+escapeHtml(first.url)+'"></video>':'<img loading="lazy" alt="Фото объекта: '+escapeHtml(project.title)+'" src="'+escapeHtml(first.url)+'">'):'<div class="project-placeholder">БСС</div>';card.innerHTML='<div class="project-cover">'+cover+'<span class="photo-chip">'+escapeHtml(project.category||"ОБЪЕКТ")+'</span></div><div class="project-copy"><h3>'+escapeHtml(project.title)+'</h3><p>'+escapeHtml(project.summary||[project.area,project.location].filter(Boolean).join(" · ")||"Выполненный объект")+'</p><span class="project-more">Подробнее <b>↗</b></span></div>';return card;};
       if(portfolio)portfolio.appendChild(makeCard());
     }
     makeProjectCardsInteractive("#projects .project-list .project.public-project");
@@ -469,6 +522,8 @@ async function loadPublicProjects(){
 }
 loadPublicProjects();
 
+function portfolioCategory(value){const v=String(value||"").toLowerCase();if(/пол|ламинат|наполь/.test(v))return "floors";if(/демонтаж|разбор|снос/.test(v))return "demolition";return "finishing";}
+function filterPortfolio(category){const cards=[...document.querySelectorAll("#projects .gallery-list>.project")];let shown=0;cards.forEach(card=>{const match=category==="all"||card.dataset.category===category;card.hidden=!match;if(match)shown++;});document.querySelectorAll("[data-portfolio-filter]").forEach(button=>{const active=button.dataset.portfolioFilter===category;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});const count=document.getElementById("portfolioCount"),label=document.getElementById("portfolioResultLabel");if(count)count.textContent=String(shown).padStart(2,"0");if(label)label.textContent=category==="all"?"Все выполненные объекты":({demolition:"Объекты по демонтажу",finishing:"Объекты по отделке",floors:"Работы с полами"}[category]||"Выполненные объекты");}
 function showScreen(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===name));document.querySelectorAll(".nav button").forEach(b=>{const active=b.dataset.screen===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});window.scrollTo({top:0,behavior:"smooth"});}
 
 const serviceData={
