@@ -1,15 +1,13 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { put } from "@vercel/blob";
+import { currentCustomer, getSupabaseConfig, query } from "./_db.js";
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
-const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 
 async function telegram(method, payload) {
+  if (!BOT_TOKEN) return;
   const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(payload),
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload),
   });
   const result = await response.json();
   if (!result.ok) throw new Error(result.description || "Telegram API error");
@@ -33,8 +31,8 @@ function verifyTelegramUser(initData) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store, private");
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
-  if (!BLOB_TOKEN) return res.status(503).json({ ok: false, error: "Приём заявок временно недоступен. Попробуйте позже." });
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const initData = String(body.initData || "");
@@ -51,51 +49,56 @@ export default async function handler(req, res) {
     if (!customer || !phone || !service) return res.status(400).json({ ok: false, error: "Заполните имя, телефон и услугу." });
     if (!/^.{5,30}$/.test(phone)) return res.status(400).json({ ok: false, error: "Проверьте номер телефона." });
 
-    const id = randomBytes(4).toString("hex").toUpperCase();
-    const request = {
-      id, status: "new", createdAt: Date.now(), customer, phone, email, service,
-      address: String(body.address || "").trim().slice(0, 160),
-      details: String(body.details || "").trim().slice(0, 2000),
-      username: telegramUser?.username || "",
-      telegramUserId: telegramUser?.id || null,
-      source: telegramUser ? "telegram-mini-app" : "web",
-      photos: [],
-    };
+    const user = await currentCustomer(req, res).catch(() => null);
+    const id = randomBytes(16).toString("hex");
+    const displayId = `BSS-${new Date().getFullYear()}-${randomBytes(3).toString("hex").toUpperCase()}`;
+    const source = telegramUser ? "telegram-mini-app" : "web";
+    const inserted = await query(
+      `insert into public.requests
+       (id, display_id, customer_id, customer_name, phone, email, service, address, details, status, source, telegram_user_id)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'new',$10,$11)
+       returning id, display_id, created_at`,
+      [id, displayId, user?.id || null, customer, phone, email, service,
+       String(body.address || "").trim().slice(0,160),
+       String(body.details || "").trim().slice(0,2000), source,
+       telegramUser?.id ? String(telegramUser.id) : null]
+    );
+    const requestId = inserted.rows[0].id;
 
-    const photoList = Array.isArray(body.photos) ? body.photos.slice(0, 3) : [];
-    for (let i = 0; i < photoList.length; i++) {
-      const photo = photoList[i];
+    const photos = Array.isArray(body.photos) ? body.photos.slice(0, 3) : [];
+    const { url, key } = getSupabaseConfig();
+    for (let i = 0; i < photos.length; i++) {
+      const photo = photos[i];
       if (typeof photo?.data !== "string" || photo.data.length > 2_100_000) continue;
       const bytes = Buffer.from(photo.data, "base64");
       if (!bytes.length || bytes.length > 1_500_000) continue;
-      const path = `requests/${id}/photo-${i + 1}.jpg`;
-      const blob = await put(path, bytes, {
-        access: "private", addRandomSuffix: false, allowOverwrite: true,
-        contentType: "image/jpeg", token: BLOB_TOKEN,
+      const contentType = photo.type === "image/png" ? "image/png" : "image/jpeg";
+      const extension = contentType === "image/png" ? "png" : "jpg";
+      const path = `${requestId}/photo-${i + 1}.${extension}`;
+      const upload = await fetch(`${url}/storage/v1/object/request-photos/${path}`, {
+        method: "POST",
+        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": contentType, "x-upsert": "false" },
+        body: bytes,
       });
-      request.photos.push({ pathname: blob.pathname, contentType: "image/jpeg" });
+      if (!upload.ok) throw new Error("Не удалось сохранить фотографию объекта.");
+      await query(
+        "insert into public.request_photos (request_id, storage_path, content_type) values ($1,$2,$3)",
+        [requestId, path, contentType]
+      );
     }
 
-    await put(`requests/${id}.json`, JSON.stringify(request), {
-      access: "private", addRandomSuffix: false, allowOverwrite: true,
-      contentType: "application/json", token: BLOB_TOKEN,
-    });
-
-    // Telegram notifications are optional. The same endpoint becomes Telegram-aware
-    // later by adding the bot token and admin chat ID; web submissions work without them.
     if (BOT_TOKEN && ADMIN_CHAT_ID) {
       const caption = [
-        `НОВАЯ ЗАЯВКА БСС №${id}`, `Услуга: ${service}`,
+        `НОВАЯ ЗАЯВКА БСС ${displayId}`, `Услуга: ${service}`,
         `Клиент: ${customer}`, `Телефон: ${phone}`, ...(email ? [`Email: ${email}`] : []),
-        `Объект: ${request.address || "не указан"}`,
-        `Описание: ${request.details || "не указано"}`,
-        `Источник: ${request.source}`,
+        `Объект: ${String(body.address || "не указан")}`,
+        `Описание: ${String(body.details || "не указано")}`,
+        `Источник: ${source}`,
       ].join("\n");
       try { await telegram("sendMessage", { chat_id: ADMIN_CHAT_ID, text: caption }); }
       catch (error) { console.error("Optional Telegram notification failed:", error.message); }
     }
-
-    return res.status(200).json({ ok: true, id });
+    return res.status(200).json({ ok: true, id: displayId });
   } catch (error) {
     console.error("Lead submission failed:", error);
     return res.status(500).json({ ok: false, error: "Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами напрямую." });
