@@ -5,28 +5,6 @@
 <meta name="theme-color" content="#f5f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="БСС"><link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="БСС — строительные и отделочные работы. Москва и Московская область.">
 <title>БСС — работы и проекты</title>
 <script src="https://telegram.org/js/telegram-web-app.js">
-/* BSS reviews: public list + moderated submissions */
-let selectedReviewRating=5;
-function setReviewRating(value){selectedReviewRating=Math.max(1,Math.min(5,Number(value)||5));document.getElementById("reviewRating").value=String(selectedReviewRating);document.querySelectorAll("#ratingPicker button").forEach(b=>b.classList.toggle("active",Number(b.dataset.rating)<=selectedReviewRating));}
-document.querySelectorAll("#ratingPicker button").forEach(b=>b.addEventListener("click",()=>setReviewRating(b.dataset.rating)));
-setReviewRating(5);
-function openReviewForm(){const m=document.getElementById("reviewModal");m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("reviewName").focus(),50);}
-function closeReviewForm(){const m=document.getElementById("reviewModal");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-document.getElementById("reviewModal").addEventListener("click",e=>{if(e.target.id==="reviewModal")closeReviewForm();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReviewForm();});
-function renderReviews(items){
- const track=document.getElementById("reviewTrack"),count=document.getElementById("reviewCount"),avg=document.getElementById("reviewAverage"),stars=document.getElementById("reviewAverageStars");
- const total=items.length,average=total?items.reduce((s,x)=>s+Number(x.rating||0),0)/total:0;
- avg.textContent=total?average.toFixed(1).replace(".",","):"—";stars.textContent=total?"★★★★★":"☆☆☆☆☆";count.textContent=total?total+" "+(total%10===1&&total%100!==11?"отзыв":total%10>=2&&total%10<=4&&!(total%100>=12&&total%100<=14)?"отзыва":"отзывов"):"Пока без отзывов";
- if(!total){track.innerHTML='<div class="review-empty">Здесь появятся отзывы клиентов. Если мы уже работали вместе — будем рады вашему впечатлению.</div>';return;}
- track.innerHTML=items.map(x=>'<article class="review-card"><div class="review-card-top"><div class="review-person"><span class="review-avatar">'+escapeHtml((x.name||"К").trim().charAt(0).toUpperCase())+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+'</small></span></div><span class="review-card-stars" aria-label="'+Number(x.rating)+' из 5">'+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+'</span></div><p>'+escapeHtml(x.text)+'</p></article>').join("");
-}
-async function loadReviews(){try{const r=await fetch("/api/reviews",{headers:{"accept":"application/json"}});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Не удалось загрузить отзывы");renderReviews(d.reviews||[]);}catch(e){document.getElementById("reviewTrack").innerHTML='<div class="review-empty">Отзывы временно недоступны. Попробуйте обновить страницу позже.</div>';}}
-document.getElementById("reviewForm").addEventListener("submit",async e=>{
- e.preventDefault();const button=document.getElementById("reviewSubmit"),notice=document.getElementById("reviewNotice");button.disabled=true;button.querySelector("span").textContent="ОТПРАВЛЯЕМ…";notice.style.display="none";
- try{const response=await fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value.trim(),rating:selectedReviewRating,text:document.getElementById("reviewText").value.trim(),website:document.getElementById("reviewWebsite").value})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось отправить отзыв");e.target.reset();setReviewRating(5);notice.textContent="Спасибо! Отзыв отправлен на проверку. После модерации он появится на сайте.";notice.style.display="block";notice.className="notice";if(window.Telegram?.WebApp?.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");}catch(err){notice.textContent=err.message;notice.style.display="block";notice.className="notice error";}finally{button.disabled=false;button.querySelector("span").textContent="Отправить отзыв";}
-});
-loadReviews();
 </script>
 <style>
 :root{color-scheme:light;--bg:#f5f1e9;--paper:#fffefa;--ink:#282722;--muted:#6f6b63;--yellow:#f6c453;--yellow2:#e8a92f;--lav:#d9cfee;--pink:#f1d9d8;--blue:#d8e3ee;--line:#e7e0d5;--dark:#292823;--shadow:0 10px 28px rgba(57,48,35,.075);--surface-2:#efebe3;--success:#dce9d9;--danger:#f4dfda;--focus:#9678c8}
@@ -948,4 +926,27 @@ function updateDispatchClock(){
 }
 updateDispatchClock();
 setInterval(updateDispatchClock,1000);
-</script></body></html>
+</script>/* BSS reviews: public list + moderated submissions */
+let selectedReviewRating=5;
+function setReviewRating(value){selectedReviewRating=Math.max(1,Math.min(5,Number(value)||5));document.getElementById("reviewRating").value=String(selectedReviewRating);document.querySelectorAll("#ratingPicker button").forEach(b=>b.classList.toggle("active",Number(b.dataset.rating)<=selectedReviewRating));}
+document.querySelectorAll("#ratingPicker button").forEach(b=>b.addEventListener("click",()=>setReviewRating(b.dataset.rating)));
+setReviewRating(5);
+function openReviewForm(){const m=document.getElementById("reviewModal");m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("reviewName").focus(),50);}
+function closeReviewForm(){const m=document.getElementById("reviewModal");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("reviewModal").addEventListener("click",e=>{if(e.target.id==="reviewModal")closeReviewForm();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReviewForm();});
+function renderReviews(items){
+ const track=document.getElementById("reviewTrack"),count=document.getElementById("reviewCount"),avg=document.getElementById("reviewAverage"),stars=document.getElementById("reviewAverageStars");
+ const total=items.length,average=total?items.reduce((s,x)=>s+Number(x.rating||0),0)/total:0;
+ avg.textContent=total?average.toFixed(1).replace(".",","):"—";stars.textContent=total?"★★★★★":"☆☆☆☆☆";count.textContent=total?total+" "+(total%10===1&&total%100!==11?"отзыв":total%10>=2&&total%10<=4&&!(total%100>=12&&total%100<=14)?"отзыва":"отзывов"):"Пока без отзывов";
+ if(!total){track.innerHTML='<div class="review-empty">Здесь появятся отзывы клиентов. Если мы уже работали вместе — будем рады вашему впечатлению.</div>';return;}
+ track.innerHTML=items.map(x=>'<article class="review-card"><div class="review-card-top"><div class="review-person"><span class="review-avatar">'+escapeHtml((x.name||"К").trim().charAt(0).toUpperCase())+'</span><span><b>'+escapeHtml(x.name)+'</b><small>'+new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+'</small></span></div><span class="review-card-stars" aria-label="'+Number(x.rating)+' из 5">'+("★".repeat(Number(x.rating))+"☆".repeat(5-Number(x.rating)))+'</span></div><p>'+escapeHtml(x.text)+'</p></article>').join("");
+}
+async function loadReviews(){try{const r=await fetch("/api/reviews",{headers:{"accept":"application/json"}});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Не удалось загрузить отзывы");renderReviews(d.reviews||[]);}catch(e){document.getElementById("reviewTrack").innerHTML='<div class="review-empty">Отзывы временно недоступны. Попробуйте обновить страницу позже.</div>';}}
+document.getElementById("reviewForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=document.getElementById("reviewSubmit"),notice=document.getElementById("reviewNotice");button.disabled=true;button.querySelector("span").textContent="ОТПРАВЛЯЕМ…";notice.style.display="none";
+ try{const response=await fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value.trim(),rating:selectedReviewRating,text:document.getElementById("reviewText").value.trim(),website:document.getElementById("reviewWebsite").value})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось отправить отзыв");e.target.reset();setReviewRating(5);notice.textContent="Спасибо! Отзыв отправлен на проверку. После модерации он появится на сайте.";notice.style.display="block";notice.className="notice";if(window.Telegram?.WebApp?.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");}catch(err){notice.textContent=err.message;notice.style.display="block";notice.className="notice error";}finally{button.disabled=false;button.querySelector("span").textContent="Отправить отзыв";}
+});
+loadReviews();
+
+</body></html>
