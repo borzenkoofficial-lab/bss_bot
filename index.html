@@ -254,6 +254,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:370px){.dispatch-shell{padding:10px;border-radius:29px}.dispatch-card{padding:9px 3px 10px}.dispatch-day{padding:7px 0 6px}.trust-strip>div{padding:8px 5px}.trust-strip b{font-size:9px}.trust-strip small{font-size:7px}.home-case{gap:9px;padding:11px}}
 @media(prefers-reduced-motion:reduce){.home-case{transition:none!important}}
 
+
+/* BSS APP ARCHITECTURE — shared surfaces, spacing, navigation and screen rhythm */
+:root{--bss-radius-xl:30px;--bss-radius-lg:23px;--bss-radius-md:17px;--bss-edge:rgba(255,255,255,.88);--bss-shadow:0 13px 30px rgba(65,54,39,.075),inset 0 1px 0 rgba(255,255,255,.92);--bss-inset:inset 0 2px 6px rgba(88,76,58,.09),inset 0 1px 1px rgba(255,255,255,.92)}
+html{scroll-padding-top:18px;scroll-padding-bottom:118px}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,255,255,.88),transparent 48%),var(--bg)}
+.app{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(180deg,rgba(255,254,250,.28),transparent 250px),var(--bg)}
+.top{position:relative;z-index:2;padding:17px 3px}
+.top:after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(165,151,128,.25) 12%,rgba(165,151,128,.25) 88%,transparent)}
+.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#fffefa 0%,#e9dfef 52%,#f4dba7 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 5px 13px rgba(65,54,39,.08),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(117,94,64,.08)}
+.round{width:42px;height:42px;border:1px solid var(--bss-edge);border-radius:15px;background:linear-gradient(145deg,#fffefa,#f0ece4);box-shadow:0 5px 13px rgba(65,54,39,.07),inset 0 1px 0 #fff,inset 0 -1px 2px rgba(120,105,82,.08);transition:transform .2s ease,box-shadow .2s ease}
+.round:active{transform:scale(.94);box-shadow:var(--bss-inset)}
+main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{animation:screenIn .34s cubic-bezier(.2,.75,.25,1) both}
+.screen>.section:first-child{margin-top:23px}.screen>.section{margin-top:27px}.screen>.section:last-child{margin-bottom:20px}
+.section-head{margin-bottom:14px;padding:0 3px}.section h2,.screen>h2{font-size:clamp(21px,5.6vw,25px);line-height:1.04;letter-spacing:-.065em}
+.eyebrow{letter-spacing:.13em;color:#82796b}.backtop{min-height:34px;margin:6px 0 17px;padding:7px 11px 7px 0;font-weight:700}
+.cards{gap:11px}.service{min-height:150px;border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 9px 20px rgba(65,54,39,.075),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(91,74,49,.055)}
+.service:focus-visible,.project:focus-visible,.secondary:focus-visible,.primary:focus-visible,.submit:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.project-list{gap:11px}.project{border:1px solid rgba(255,255,255,.88);border-radius:20px;background:linear-gradient(145deg,#fffefa,#f7f3ec);box-shadow:0 7px 17px rgba(65,54,39,.055),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 2px rgba(157,143,121,.07)}
+.principles{gap:10px}.principle{border:1px solid rgba(255,255,255,.9);border-radius:19px;background:linear-gradient(145deg,#fffefa,#f4f0e9);box-shadow:0 6px 16px rgba(65,54,39,.05),inset 0 1px 0 #fff}
+.contact-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:21px;box-shadow:0 12px 25px rgba(65,54,39,.075),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 3px rgba(91,74,49,.05)}
+.contact-card:after{content:"";position:absolute;width:150px;height:150px;right:-65px;top:-85px;border-radius:50%;border:1px solid rgba(255,255,255,.45);box-shadow:0 0 0 13px rgba(255,255,255,.08),0 0 0 27px rgba(255,255,255,.05);pointer-events:none}
+.primary,.submit{min-height:49px;border:1px solid rgba(255,255,255,.52);border-radius:17px;box-shadow:0 6px 14px rgba(65,54,39,.09),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(90,65,28,.08);transition:transform .18s ease,box-shadow .18s ease}
+.primary:active,.submit:active{transform:translateY(1px) scale(.99);box-shadow:inset 0 2px 6px rgba(65,54,39,.12)}
+.form-card,.profile-panel{border:1px solid rgba(255,255,255,.9);border-radius:26px;background:linear-gradient(145deg,#fffefa,#f6f2eb);box-shadow:0 12px 28px rgba(65,54,39,.065),inset 0 1px 0 #fff}
+.field input,.field textarea,.field select{min-height:46px;border:1px solid #e6dfd4;border-radius:15px;background:linear-gradient(145deg,#fffefa,#f7f4ee);box-shadow:inset 0 1px 3px rgba(75,63,45,.035),0 1px 0 rgba(255,255,255,.9);transition:border-color .2s ease,box-shadow .2s ease}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#c9b8e3;box-shadow:0 0 0 3px rgba(217,207,239,.35),inset 0 1px 3px rgba(75,63,45,.025)}
+.filelabel,.secondary{border:1px solid rgba(255,255,255,.9);border-radius:15px;background:linear-gradient(145deg,#fffefa,#f4f0e9);box-shadow:0 4px 11px rgba(65,54,39,.045),inset 0 1px 0 #fff}
+.bottom{bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(245,241,233,0),rgba(245,241,233,.76) 36%,rgba(245,241,233,.94))}
+.nav{border-radius:25px;padding:6px;gap:4px;background:linear-gradient(145deg,rgba(255,254,250,.91),rgba(239,234,225,.78));border:1px solid rgba(255,255,255,.94);box-shadow:0 13px 32px rgba(65,54,39,.14),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(137,122,98,.1)}
+.nav button{min-height:57px;border-radius:19px;font-size:9px}.nav button.active{background:linear-gradient(145deg,#393832,#25241f);box-shadow:0 5px 12px rgba(37,34,27,.17),inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(0,0,0,.1)}
+.case-sheet{border:1px solid rgba(255,255,255,.88);border-radius:29px 29px 22px 22px;background:linear-gradient(145deg,#fffefa,#f4f0e9);box-shadow:0 22px 70px rgba(30,25,40,.22),inset 0 1px 0 #fff}
+.case-close,.viewer-close{border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(65,54,39,.09),inset 0 1px 0 #fff}
+.footer{padding:10px 0 4px;letter-spacing:.12em}
+@media(min-width:520px){.app{border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 60px rgba(57,48,35,.1),inset 0 1px 0 #fff}.bottom{bottom:14px}}
+@media(max-width:370px){.app{padding-left:14px;padding-right:14px}.cards{gap:8px}.service{min-height:140px;padding:12px}.top{padding-top:14px}.dispatch-shell{padding:9px}.dispatch-clock{font-size:clamp(25px,8vw,33px)}}
+@media(prefers-reduced-motion:reduce){.round,.primary,.submit,.service,.project,.screen.active{transition:none!important;animation:none!important}}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
@@ -267,29 +304,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
   <div class="dispatch-date" id="moscowDate">Загрузка даты…</div>
   <div class="dispatch-calendar" id="dispatchCalendar" aria-label="Календарь текущей недели"></div>
-  <div class="dispatch-map">
-    <div class="map-caption"><span>ГЕОГРАФИЯ ВЫЕЗДА</span><span class="map-live"><i></i> LIVE</span></div>
-    <svg class="route-map" viewBox="0 0 340 190" role="img" aria-label="Схематичная карта направлений выезда: Москва, Серпухов и Санкт-Петербург">
-      <defs>
-        <pattern id="mapDots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#82908b" opacity=".22"/></pattern>
-        <linearGradient id="routeGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ad39"/><stop offset="1" stop-color="#a995c7"/></linearGradient>
-        <filter id="pinGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <rect width="340" height="190" rx="14" fill="url(#mapDots)"/>
-      <g class="map-streets" fill="none" stroke="#b9b1c2" stroke-width="1" opacity=".48">
-        <path d="M-10 34 48 53 89 35 132 51 171 31 216 50 259 32 355 56M-10 76 43 91 83 72 127 92 174 72 221 91 272 72 355 96M-10 124 48 110 91 132 137 111 180 134 222 113 267 137 355 119M-10 166 48 151 94 172 137 151 182 172 228 151 278 174 355 154"/>
-        <path d="M30 -8 48 53 43 91 48 151 58 200M105 -8 89 35 83 72 91 132 94 172 100 200M178 -8 171 31 174 72 180 134 182 172 186 200M250 -8 259 32 272 72 267 137 278 174 284 200"/>
-      </g>
-      <g class="map-rivers" fill="none" stroke="#a8bdc9" stroke-width="2.2" opacity=".85"><path d="M-8 145C47 130 45 80 96 87s54 43 94 24 68-60 105-48 38 22 58 9"/></g>
-      <path class="map-route" d="M78 42Q128 61 174 91T220 146" fill="none" stroke="url(#routeGlow)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
-      <g class="map-pin pin-spb" transform="translate(78 42)"><circle r="9" fill="#f3c45d" opacity=".17"/><circle r="4.3" fill="#f3c45d" filter="url(#pinGlow)"/></g>
-      <g class="map-pin pin-msk" transform="translate(174 91)"><circle r="12" fill="#f3c45d" opacity=".17"/><circle r="5" fill="#f3c45d" filter="url(#pinGlow)"/></g>
-      <g class="map-pin pin-serp" transform="translate(220 146)"><circle r="8" fill="#9bc7b6" opacity=".2"/><circle r="3.8" fill="#9bc7b6" filter="url(#pinGlow)"/></g>
-      <g class="map-labels" fill="#4b4652" font-family="Arial,sans-serif" font-size="9" font-weight="600"><text x="89" y="37">Санкт-Петербург</text><text x="186" y="87">Москва</text><text x="231" y="150">Серпухов</text></g>
-      <g class="map-compass" transform="translate(314 23)" fill="none" stroke="#83788f" stroke-width="1"><path d="M0 10 4 0l4 10-4-2z"/><path d="M4 13v5"/></g>
-    </svg>
-    <div class="map-foot"><span><i class="map-key yellow"></i> Основные направления</span><span>Другие города — по запросу</span></div>
-  </div>
   <div class="dispatch-bottom"><span class="pulse-bars"><i></i><i></i><i></i><i></i></span><span>Планируете объект? Мы на связи.</span><span class="dispatch-arrow">↗</span></div>
 </div>
 <section class="trust-strip" aria-label="Формат работы">
