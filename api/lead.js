@@ -47,12 +47,13 @@ export default async function handler(req, res) {
     const customer = String(body.customer || "").trim().slice(0, 80);
     const phone = String(body.phone || "").trim().slice(0, 30);
     const service = String(body.service || "").trim().slice(0, 80);
+    const email = String(body.email || "").trim().slice(0, 120);
     if (!customer || !phone || !service) return res.status(400).json({ ok: false, error: "Заполните имя, телефон и услугу." });
     if (!/^.{5,30}$/.test(phone)) return res.status(400).json({ ok: false, error: "Проверьте номер телефона." });
 
     const id = randomBytes(4).toString("hex").toUpperCase();
     const request = {
-      id, status: "new", createdAt: Date.now(), customer, phone, service,
+      id, status: "new", createdAt: Date.now(), customer, phone, email, service,
       address: String(body.address || "").trim().slice(0, 160),
       details: String(body.details || "").trim().slice(0, 2000),
       username: telegramUser?.username || "",
@@ -85,7 +86,7 @@ export default async function handler(req, res) {
     if (BOT_TOKEN && ADMIN_CHAT_ID) {
       const caption = [
         `НОВАЯ ЗАЯВКА БСС №${id}`, `Услуга: ${service}`,
-        `Клиент: ${customer}`, `Телефон: ${phone}`,
+        `Клиент: ${customer}`, `Телефон: ${phone}`, ...(email ? [`Email: ${email}`] : []),
         `Объект: ${request.address || "не указан"}`,
         `Описание: ${request.details || "не указано"}`,
         `Источник: ${request.source}`,
