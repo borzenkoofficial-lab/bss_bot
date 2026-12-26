@@ -1,0 +1,12 @@
+{
+  "name": "bss-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node api/webhook.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
