@@ -91,6 +91,7 @@ function isAdmin(chatId) {
 function mainKeyboard() {
   return {
     inline_keyboard: [
+      [{ text: "ОТКРЫТЬ ПРИЛОЖЕНИЕ", web_app: { url: "https://bss-bot.vercel.app" } }],
       [{ text: "УСЛУГИ", callback_data: "services" }, { text: "ПОРТФОЛИО", callback_data: "portfolio" }],
       [{ text: "ОСТАВИТЬ ЗАЯВКУ", callback_data: "apply" }],
       [{ text: "О КОМПАНИИ", callback_data: "about" }, { text: "СВЯЗАТЬСЯ", callback_data: "contact" }],
