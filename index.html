@@ -926,7 +926,8 @@ function updateDispatchClock(){
 }
 updateDispatchClock();
 setInterval(updateDispatchClock,1000);
-</script>/* BSS reviews: public list + moderated submissions */
+</script><script>
+/* BSS reviews: public list + moderated submissions */
 let selectedReviewRating=5;
 function setReviewRating(value){selectedReviewRating=Math.max(1,Math.min(5,Number(value)||5));document.getElementById("reviewRating").value=String(selectedReviewRating);document.querySelectorAll("#ratingPicker button").forEach(b=>b.classList.toggle("active",Number(b.dataset.rating)<=selectedReviewRating));}
 document.querySelectorAll("#ratingPicker button").forEach(b=>b.addEventListener("click",()=>setReviewRating(b.dataset.rating)));
@@ -948,5 +949,5 @@ document.getElementById("reviewForm").addEventListener("submit",async e=>{
  try{const response=await fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:document.getElementById("reviewName").value.trim(),rating:selectedReviewRating,text:document.getElementById("reviewText").value.trim(),website:document.getElementById("reviewWebsite").value})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||"Не удалось отправить отзыв");e.target.reset();setReviewRating(5);notice.textContent="Спасибо! Отзыв отправлен на проверку. После модерации он появится на сайте.";notice.style.display="block";notice.className="notice";if(window.Telegram?.WebApp?.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");}catch(err){notice.textContent=err.message;notice.style.display="block";notice.className="notice error";}finally{button.disabled=false;button.querySelector("span").textContent="Отправить отзыв";}
 });
 loadReviews();
-
+</script>
 </body></html>
