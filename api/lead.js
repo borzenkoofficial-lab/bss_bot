@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { currentCustomer, getSupabaseConfig, query } from "./_db.js";
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
     if (!/^.{5,30}$/.test(phone)) return res.status(400).json({ ok: false, error: "Проверьте номер телефона." });
 
     const user = await currentCustomer(req, res).catch(() => null);
-    const id = randomBytes(16).toString("hex");
+    const id = randomUUID();
     const displayId = `BSS-${new Date().getFullYear()}-${randomBytes(3).toString("hex").toUpperCase()}`;
     const source = telegramUser ? "telegram-mini-app" : "web";
     const inserted = await query(
