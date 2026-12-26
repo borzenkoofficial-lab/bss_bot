@@ -161,29 +161,93 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes orbFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:370px){.trust-strip{gap:6px}.trust-strip>div{padding:10px 7px}.trust-strip b{font-size:9px}.trust-strip small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){#home .hero,#home .hero-art .orb{animation:none!important}#home .service{transition:none!important}}
+
+/* Dispatch home: live Moscow clock, compact calendar and custom route map */
+#home{padding-bottom:8px}
+.dispatch-card{position:relative;overflow:hidden;margin:5px 0 12px;padding:20px 17px 14px;border-radius:27px;background:radial-gradient(ellipse at 82% 28%,rgba(75,107,94,.22),transparent 42%),linear-gradient(145deg,#202725 0%,#171d1c 55%,#202522 100%);color:#f2f1e9;box-shadow:0 18px 38px rgba(24,30,27,.2),inset 0 1px 0 rgba(255,255,255,.07)}
+.dispatch-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 65%);pointer-events:none}
+.dispatch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.dispatch-kicker{display:flex;align-items:center;gap:7px;color:#c5d0c8;font-size:9px;font-weight:800;letter-spacing:.14em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#a6d2a6;box-shadow:0 0 0 4px rgba(166,210,166,.12);animation:livePulse 2s ease-out infinite}
+.dispatch-label{margin-top:13px;color:#88948d;font-size:9px;letter-spacing:.07em;text-transform:uppercase}
+.dispatch-clock{font-size:clamp(31px,9vw,42px);line-height:1;font-weight:650;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#f6f3e9;text-shadow:0 2px 18px rgba(210,225,209,.08)}
+.dispatch-date{margin-top:8px;color:#c2c9c1;font-size:11px;letter-spacing:.005em}
+.dispatch-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 16px}
+.dispatch-day{min-width:0;padding:8px 1px 7px;border:1px solid rgba(218,229,219,.09);border-radius:13px;background:rgba(255,255,255,.035);text-align:center;color:#8f9a92}
+.dispatch-day span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.04em}
+.dispatch-day b{display:block;margin-top:6px;color:#e8ebe4;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.dispatch-day.today{background:#eec45e;border-color:#eec45e;box-shadow:0 5px 14px rgba(238,196,94,.15);color:#34352d}
+.dispatch-day.today b{color:#262a25}
+.dispatch-day.weekend:not(.today){background:rgba(255,255,255,.018);color:#69766e}
+.map-caption{display:flex;justify-content:space-between;align-items:center;color:#87938b;font-size:8px;font-weight:800;letter-spacing:.13em}
+.map-live{display:flex;align-items:center;gap:5px;color:#a6c2ac;font-size:8px;letter-spacing:.08em}
+.map-live i{width:5px;height:5px;border-radius:50%;background:#a6c2ac;box-shadow:0 0 8px #a6c2ac}
+.dispatch-map{position:relative;padding:13px 10px 9px;border:1px solid rgba(226,237,226,.075);border-radius:19px;background:rgba(8,14,12,.25)}
+.route-map{display:block;width:100%;height:auto;max-height:190px;margin:4px auto 0;overflow:visible}
+.map-route{stroke-dasharray:4 6;animation:routeFlow 16s linear infinite}
+.map-pin{transform-box:fill-box;transform-origin:center;animation:pinBreath 3s ease-in-out infinite}
+.pin-spb{animation-delay:-.8s}.pin-serp{animation-delay:-1.6s}
+.map-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8b9990;font-size:8px;line-height:1.35}
+.map-key{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;vertical-align:1px}.map-key.yellow{background:#f3c45d;box-shadow:0 0 7px rgba(243,196,93,.6)}
+.dispatch-bottom{display:flex;align-items:center;gap:9px;margin-top:14px;padding:1px 2px 0;color:#a9b4aa;font-size:10px}
+.pulse-bars{height:13px;display:flex;align-items:flex-end;gap:2px}.pulse-bars i{display:block;width:3px;border-radius:3px;background:#a5c4a8;animation:signalBars 1s ease-in-out infinite alternate}.pulse-bars i:nth-child(1){height:5px}.pulse-bars i:nth-child(2){height:10px;animation-delay:-.3s}.pulse-bars i:nth-child(3){height:7px;animation-delay:-.6s}.pulse-bars i:nth-child(4){height:12px;animation-delay:-.15s}
+.dispatch-arrow{margin-left:auto;color:#eac15e;font-size:17px}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 4px rgba(166,210,166,.1)}50%{box-shadow:0 0 0 7px rgba(166,210,166,0)}}
+@keyframes routeFlow{to{stroke-dashoffset:-100}}
+@keyframes pinBreath{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes signalBars{to{opacity:.35;transform:scaleY(.55)}}
+/* Portfolio: consistent compact grid, no masonry-created blank holes */
+#projects .gallery-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;align-items:stretch;gap:10px}
+#projects .gallery-list>.project{min-width:0;margin:0;align-self:stretch}
+#projects .gallery-list>.project-photo{display:flex;flex-direction:column;min-height:0}
+#projects .gallery-list>.project-photo:nth-child(n){grid-column:auto;grid-row:auto}
+#projects .gallery-list>.project-photo .project-cover{height:auto;aspect-ratio:1.28/1;flex-shrink:0}
+#projects .gallery-list>.project-photo:nth-child(3n) .project-cover{aspect-ratio:1.45/1}
+#projects .gallery-list>.project-photo .project-copy{display:flex;flex:1;flex-direction:column;padding:10px 11px 11px}
+#projects .gallery-list>.project-photo .project-copy h3{font-size:12px;line-height:1.25}
+#projects .gallery-list>.project-photo .project-copy p{font-size:9px;line-height:1.35}
+#projects .gallery-list>.project-photo .project-more{margin-top:auto;padding-top:8px;font-size:9px}
+#projects .portfolio-intro{margin-bottom:11px}
+#projects .project-list{gap:10px}
+@media(max-width:370px){#projects .gallery-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#projects .gallery-list>.project-photo .project-cover{aspect-ratio:1.12/1}#projects .gallery-list>.project-photo .project-copy{padding:9px}}
+@media(prefers-reduced-motion:reduce){.live-dot,.map-route,.map-pin,.pulse-bars i{animation:none!important}}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
 <main>
 <section class="screen active" id="home">
-<div class="hero"><div class="eyebrow">БСС / ВАШ ОБЪЕКТ</div><h1>Демонтаж, полы<br>и отделка — под ключ.</h1><p>Своя бригада, свой инструмент и прямой контакт. Обсудим задачу, оценим объём и согласуем стоимость.</p><div class="hero-proof"><span>Своя бригада</span><span>Свой инструмент</span><span>Без посредников</span></div><div class="hero-art"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div><div class="hero-actions"><button class="hero-cta" onclick="showScreen('services')"><span>Выбрать услугу</span><span class="cta-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="hero-secondary" onclick="document.getElementById('advantages').scrollIntoView({behavior:'smooth'})">Почему БСС <span>↗</span></button></div></div>
-<section class="trust-strip" aria-label="Формат работы">
-<div><span class="trust-mark">01</span><b>Своя бригада</b><small>Без случайных исполнителей</small></div>
-<div><span class="trust-mark">02</span><b>Напрямую</b><small>Без посредников</small></div>
-<div><span class="trust-mark">03</span><b>Москва и МО</b><small>Выезд на объект</small></div>
-</section>
-<section class="section"><div class="section-head"><h2>Выберите направление</h2><button class="see" onclick="showScreen('services')">Все услуги <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><div class="cards service-grid">
-<button class="service" onclick="chooseService('Демонтаж')"><span class="mini-tag">01 / РАБОТЫ</span><div><h3>Демонтаж</h3><p>Стяжка, стены, перегородки, отделка</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
-<button class="service" onclick="chooseService('Укладка ламината')"><span class="mini-tag">02 / ПОЛЫ</span><div><h3>Укладка ламината</h3><p>Подготовка основания и монтаж</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
-<button class="service" onclick="chooseService('Наливные полы')"><span class="mini-tag">03 / ПОЛЫ</span><div><h3>Наливные полы</h3><p>Подготовка и выравнивание</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
-<button class="service" onclick="chooseService('Отделочные работы')"><span class="mini-tag">04 / ОТДЕЛКА</span><div><h3>Отделка</h3><p>Штукатурка, шпаклёвка, окраска</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
-<button class="service soon" type="button" disabled><span class="mini-tag">СКОРО</span><div><h3>Аренда инструмента</h3><p>Электроинструмент для строительных задач</p></div><span class="go">⌁</span></button>
-<button class="service soon soon-tech" type="button" disabled><span class="mini-tag">СКОРО</span><div><h3>Аренда техники</h3><p>Оборудование и техника для объекта</p></div><span class="go">⌁</span></button>
-</div></section>
-
-<section class="section" id="advantages"><div class="section-head"><div><div class="eyebrow">ПОНЯТНЫЙ ПРОЦЕСС</div><h2>Как мы работаем</h2></div></div><div class="principles"><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0m0-4a5 5 0 0 1 6 4"/></svg></span><b>Своя бригада</b><span>Работы выполняют наши специалисты.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 3-3 3 3-3 3"/><path d="m13 8-8 8a2.8 2.8 0 0 0 4 4l8-8"/><path d="m10 11 3 3"/></svg></span><b>Свой инструмент</b><span>Готовы организовать процесс на объекте.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><b>Напрямую</b><span>Без посредников и перепродажи заявок.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><b>Понятный расчёт</b><span>Согласуем объём и стоимость до начала.</span></div></div></section>
-<div class="contact-card"><div class="eyebrow">ЕСТЬ ЗАДАЧА?</div><h2>Обсудим ваш объект.</h2><p>Оставьте заявку — уточним детали и подготовим расчёт.</p><button class="primary" onclick="showScreen('request')"><span>Оставить заявку</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div>
-<div class="footer">БСС · МОСКВА И МО · СТРОИТЕЛЬНЫЕ РАБОТЫ</div>
+<div class="dispatch-card">
+  <div class="dispatch-top">
+    <div><div class="dispatch-kicker"><span class="live-dot"></span> БСС · НА СВЯЗИ</div><div class="dispatch-label">Московское время</div></div>
+    <div class="dispatch-clock" id="moscowClock">--:--:--</div>
+  </div>
+  <div class="dispatch-date" id="moscowDate">Загрузка даты…</div>
+  <div class="dispatch-calendar" id="dispatchCalendar" aria-label="Календарь текущей недели"></div>
+  <div class="dispatch-map">
+    <div class="map-caption"><span>ГЕОГРАФИЯ ВЫЕЗДА</span><span class="map-live"><i></i> LIVE</span></div>
+    <svg class="route-map" viewBox="0 0 340 190" role="img" aria-label="Схематичная карта направлений выезда: Москва, Серпухов и Санкт-Петербург">
+      <defs>
+        <pattern id="mapDots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#82908b" opacity=".22"/></pattern>
+        <linearGradient id="routeGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c65f"/><stop offset="1" stop-color="#9cc8b7"/></linearGradient>
+        <filter id="pinGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="340" height="190" rx="14" fill="url(#mapDots)"/>
+      <g class="map-streets" fill="none" stroke="#71817b" stroke-width="1" opacity=".3">
+        <path d="M-10 34 48 53 89 35 132 51 171 31 216 50 259 32 355 56M-10 76 43 91 83 72 127 92 174 72 221 91 272 72 355 96M-10 124 48 110 91 132 137 111 180 134 222 113 267 137 355 119M-10 166 48 151 94 172 137 151 182 172 228 151 278 174 355 154"/>
+        <path d="M30 -8 48 53 43 91 48 151 58 200M105 -8 89 35 83 72 91 132 94 172 100 200M178 -8 171 31 174 72 180 134 182 172 186 200M250 -8 259 32 272 72 267 137 278 174 284 200"/>
+      </g>
+      <g class="map-rivers" fill="none" stroke="#5b9c9b" stroke-width="2.2" opacity=".58"><path d="M-8 145C47 130 45 80 96 87s54 43 94 24 68-60 105-48 38 22 58 9"/></g>
+      <path class="map-route" d="M78 42Q128 61 174 91T220 146" fill="none" stroke="url(#routeGlow)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+      <g class="map-pin pin-spb" transform="translate(78 42)"><circle r="9" fill="#f3c45d" opacity=".17"/><circle r="4.3" fill="#f3c45d" filter="url(#pinGlow)"/></g>
+      <g class="map-pin pin-msk" transform="translate(174 91)"><circle r="12" fill="#f3c45d" opacity=".17"/><circle r="5" fill="#f3c45d" filter="url(#pinGlow)"/></g>
+      <g class="map-pin pin-serp" transform="translate(220 146)"><circle r="8" fill="#9bc7b6" opacity=".2"/><circle r="3.8" fill="#9bc7b6" filter="url(#pinGlow)"/></g>
+      <g class="map-labels" fill="#e9eee9" font-family="Arial,sans-serif" font-size="9" font-weight="600"><text x="89" y="37">Санкт-Петербург</text><text x="186" y="87">Москва</text><text x="231" y="150">Серпухов</text></g>
+      <g class="map-compass" transform="translate(314 23)" fill="none" stroke="#b3c0b9" stroke-width="1"><path d="M0 10 4 0l4 10-4-2z"/><path d="M4 13v5"/></g>
+    </svg>
+    <div class="map-foot"><span><i class="map-key yellow"></i> Основные направления</span><span>Другие города — по запросу</span></div>
+  </div>
+  <div class="dispatch-bottom"><span class="pulse-bars"><i></i><i></i><i></i><i></i></span><span>Планируете объект? Мы на связи.</span><span class="dispatch-arrow">↗</span></div>
+</div>
 </section>
 <section class="screen" id="services"><button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button><div class="section-head"><div><div class="eyebrow">БСС / НАПРАВЛЕНИЯ</div><h2>Услуги</h2></div></div><div class="cards service-grid">
 <button class="service" onclick="chooseService('Демонтаж')"><span class="mini-tag">01</span><div><h3>Демонтаж</h3><p>Стяжка, стены, перегородки, отделка</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -349,4 +413,25 @@ document.getElementById("photos").addEventListener("change",e=>{const n=e.target
 function showNotice(message,error=false){notice.style.display="block";notice.className=error?"notice error":"notice";notice.textContent=message;}
 function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1100/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.62).split(",")[1]);};img.src=reader.result;};reader.readAsDataURL(file);});}
 form.addEventListener("submit",async e=>{e.preventDefault();notice.style.display="none";submitBtn.disabled=true;submitBtn.querySelector("span").textContent="ОТПРАВЛЯЕМ…";try{const files=Array.from(document.getElementById("photos").files).slice(0,3),photos=[];for(const f of files){if(f.type.startsWith("image/"))photos.push({name:f.name,type:f.type,data:await compressImage(f)});}const payload={initData:tg?.initData||"",customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),email:document.getElementById("email").value.trim(),service:document.getElementById("service").value,address:document.getElementById("address").value.trim(),details:[document.getElementById("area").value.trim()?("Площадь / объём: "+document.getElementById("area").value.trim()):"",document.getElementById("details").value.trim()].filter(Boolean).join("\n\n"),photos};const response=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)}),result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось отправить заявку");form.reset();document.getElementById("fileHint").textContent="Фотографии помогут оценить задачу.";showNotice("Заявка "+result.id+" отправлена. Мы свяжемся с вами.");if(customerAuthenticated)loadHistory();if(tg)tg.HapticFeedback?.notificationOccurred("success");}catch(err){showNotice(err.message||"Ошибка отправки. Попробуйте ещё раз.",true);}finally{submitBtn.disabled=false;submitBtn.querySelector("span").textContent="ОТПРАВИТЬ ЗАЯВКУ";}});
+
+function updateDispatchClock(){
+ const now=new Date();
+ const time=new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
+ const date=new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ const clock=document.getElementById("moscowClock"),dateNode=document.getElementById("moscowDate");
+ if(clock)clock.textContent=time;
+ if(dateNode)dateNode.textContent=date.charAt(0).toUpperCase()+date.slice(1);
+ const calendar=document.getElementById("dispatchCalendar");
+ if(calendar&&calendar.dataset.day!==new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now)){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now).split("-").map(Number);
+  const today=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+  const day=today.getUTCDay(),mondayOffset=(day+6)%7;
+  const monday=new Date(today);monday.setUTCDate(today.getUTCDate()-mondayOffset);
+  const names=["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
+  calendar.innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setUTCDate(monday.getUTCDate()+i);const active=i===mondayOffset;return '<div class="dispatch-day'+(active?' today':'')+(i>4?' weekend':'')+'"'+(active?' aria-current="date"':'')+'><span>'+names[i]+'</span><b>'+String(d.getUTCDate()).padStart(2,"0")+'</b></div>';}).join("");
+  calendar.dataset.day=parts.map(x=>String(x).padStart(2,"0")).join("-");
+ }
+}
+updateDispatchClock();
+setInterval(updateDispatchClock,1000);
 </script></body></html>
