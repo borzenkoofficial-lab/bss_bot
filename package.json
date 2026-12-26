@@ -1,10 +1,13 @@
 {
   "name": "bss-telegram-bot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node api/webhook.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
   },
   "engines": {
     "node": ">=20"
