@@ -1,5 +1,5 @@
-const CACHE="bss-app-v2";
-const ASSETS=["/","/manifest.webmanifest","/icons/bss.svg"];
+const CACHE="bss-app-v3";
+const ASSETS=["/","/manifest.webmanifest","/icons/bss.svg","/assets/gallery.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener("fetch",event=>{
