@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 import { getSupabaseConfig, query } from "./_db.js";
+import { ensureLegacyProjects } from "./_legacy-projects.js";
 
 const PASSWORD = process.env.BSS_ADMIN_PASSWORD;
 const SESSION_SECRET = process.env.BSS_ADMIN_SESSION_SECRET;
@@ -29,21 +30,7 @@ function shapeProject(row) {
   return {id:row.id,title:row.title,summary:row.summary||"",category:row.category||"",area:row.area||"",location:row.location||"",description:row.description||"",facts:row.facts||[],media:row.media||[],published:row.published,sortOrder:row.sort_order||0,createdAt:row.created_at,updatedAt:row.updated_at};
 }
 async function ensureProjects() {
-  await query(`create table if not exists public.projects (
-    id uuid primary key default gen_random_uuid(),
-    title text not null,
-    summary text not null default '',
-    category text not null default '',
-    area text not null default '',
-    location text not null default '',
-    description text not null default '',
-    facts jsonb not null default '[]'::jsonb,
-    media jsonb not null default '[]'::jsonb,
-    published boolean not null default true,
-    sort_order integer not null default 0,
-    created_at timestamptz not null default now(),
-    updated_at timestamptz not null default now()
-  )`);
+  await ensureLegacyProjects();
   const {url,key}=getSupabaseConfig();
   const response=await fetch(url+"/storage/v1/bucket",{method:"POST",headers:{apikey:key,Authorization:`Bearer ${key}`,"Content-Type":"application/json"},body:JSON.stringify({id:BUCKET,name:BUCKET,public:true,file_size_limit:52428800,allowed_mime_types:["image/jpeg","image/png","image/webp","image/heic","video/mp4","video/quicktime","video/webm"]})});
   if(!response.ok && response.status!==409) { const body=await response.text(); if(!/already exists|duplicate/i.test(body)) throw new Error("Не удалось подготовить хранилище объектов."); }
@@ -124,7 +111,7 @@ export default async function handler(req,res) {
       const facts=Array.isArray(body.facts)?body.facts.map(x=>String(x).trim().slice(0,100)).filter(Boolean).slice(0,8):[];
       const media=Array.isArray(body.media)?body.media.slice(0,10):[];
       if(!title)return res.status(400).json({ok:false,error:"Укажите название объекта."});
-      if(media.some(m=>!m||typeof m.path!=="string"||!m.path.startsWith("projects/")||!/^https:\/\//.test(m.url||"")||!["image","video"].includes(m.kind)))return res.status(400).json({ok:false,error:"Проверьте список фото и видео."});
+      if(media.some(m=>!m||typeof m.path!=="string"||!(m.path.startsWith("projects/")||m.path.startsWith("legacy:"))||!(m.url||"").startsWith("https://")&&!(m.path.startsWith("legacy:")&&(m.url||"").startsWith("data:image/"))||!["image","video"].includes(m.kind)))return res.status(400).json({ok:false,error:"Проверьте список фото и видео."});
       const old=await query("select media from public.projects where id=$1",[id]);
       const oldMedia=old.rows[0]?.media||[];
       await query(`insert into public.projects(id,title,summary,category,area,location,description,facts,media,published,sort_order,updated_at)
