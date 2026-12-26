@@ -4,6 +4,8 @@ import { list, put } from "@vercel/blob";
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
 const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
+const WEBHOOK_SETUP_KEY = process.env.WEBHOOK_SETUP_KEY;
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 const API = BOT_TOKEN ? `https://api.telegram.org/bot${BOT_TOKEN}` : null;
 
 const brand = {
@@ -478,6 +480,23 @@ async function handleCallback(query) {
 }
 
 export default async function handler(req, res) {
+  if (req.method === "GET" && req.query?.setup) {
+    if (!WEBHOOK_SETUP_KEY || req.query.setup !== WEBHOOK_SETUP_KEY) {
+      return res.status(403).json({ ok: false, error: "Forbidden" });
+    }
+    if (!BOT_TOKEN) return res.status(400).json({ ok: false, error: "TELEGRAM_BOT_TOKEN is empty" });
+    try {
+      const result = await telegram("setWebhook", {
+        url: "https://bss-bot.vercel.app/api/webhook",
+        secret_token: WEBHOOK_SECRET,
+        allowed_updates: ["message", "callback_query"],
+        drop_pending_updates: false,
+      });
+      return res.status(200).json({ ok: true, webhookConfigured: result, message: "Telegram webhook configured" });
+    } catch (error) {
+      return res.status(502).json({ ok: false, error: error.message });
+    }
+  }
   if (req.method === "GET") {
     return res.status(200).json({
       service: "BSS Telegram bot",
@@ -490,6 +509,9 @@ export default async function handler(req, res) {
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
   if (!BOT_TOKEN) return res.status(500).json({ ok: false, error: "BOT_TOKEN is not configured" });
+  if (WEBHOOK_SECRET && req.headers["x-telegram-bot-api-secret-token"] !== WEBHOOK_SECRET) {
+    return res.status(403).json({ ok: false, error: "Invalid webhook secret" });
+  }
 
   try {
     const update = req.body;
