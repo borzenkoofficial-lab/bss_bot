@@ -17,7 +17,7 @@ async function ensureReviews(){
  await query("create index if not exists reviews_fingerprint_created_idx on public.reviews(fingerprint,created_at desc)");
  ready=true;
 }
-function clean(value,max){return String(value??"").replace(/[\\u0000-\\u001f\\u007f]/g," ").replace(/\\s+/g," ").trim().slice(0,max);}
+function clean(value,max){return String(value??"").split("").filter(ch=>ch.charCodeAt(0)>=32&&ch.charCodeAt(0)!==127).join("").trim().replaceAll("  "," ").slice(0,max);}
 function shape(row){return {id:row.id,name:row.reviewer_name,rating:row.rating,text:row.body,createdAt:row.created_at};}
 export default async function handler(req,res){
  res.setHeader("Cache-Control",req.method==="GET"?"public, s-maxage=60, stale-while-revalidate=180":"no-store");
