@@ -5,8 +5,8 @@
   "lang": "ru",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eee9fb",
-  "theme_color": "#eee9fb",
+  "background_color": "#f5f1e9",
+  "theme_color": "#f5f1e9",
   "icons": [
     { "src": "/icons/bss.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
