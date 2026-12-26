@@ -36,19 +36,12 @@ export async function supabaseRequest(path, options = {}) {
   const { url, key } = getSupabaseConfig();
   const response = await fetch(`${url}${path}`, {
     ...options,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      ...(options.headers || {}),
-    },
+    headers: { apikey: key, Authorization: `Bearer ${key}`, ...(options.headers || {}) },
   });
   const body = await response.text();
   let data;
   try { data = body ? JSON.parse(body) : null; } catch { data = body; }
-  if (!response.ok) {
-    const message = data?.message || data?.msg || data?.error_description || data?.error || "Supabase request failed";
-    throw new Error(message);
-  }
+  if (!response.ok) throw new Error(data?.message || data?.msg || data?.error_description || data?.error || "Supabase request failed");
   return data;
 }
 
@@ -64,29 +57,36 @@ export function parseCookies(header = "") {
 
 export function setCustomerSession(res, session) {
   const maxAge = Math.max(0, Math.min(60 * 60 * 24 * 30, Number(session.expires_in) || 3600));
-  const access = encodeURIComponent(session.access_token || "");
-  const refresh = encodeURIComponent(session.refresh_token || "");
   res.setHeader("Set-Cookie", [
-    `bss_customer_access=${access}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`,
-    `bss_customer_refresh=${refresh}; Path=/api/auth; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
+    `bss_customer_access=${encodeURIComponent(session.access_token || "")}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`,
+    `bss_customer_refresh=${encodeURIComponent(session.refresh_token || "")}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
   ]);
 }
 
 export function clearCustomerSession(res) {
   res.setHeader("Set-Cookie", [
     "bss_customer_access=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
-    "bss_customer_refresh=; Path=/api/auth; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+    "bss_customer_refresh=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
   ]);
 }
 
-export async function currentCustomer(req) {
+export async function currentCustomer(req, res) {
   const cookies = parseCookies(req.headers.cookie || "");
-  const token = cookies.bss_customer_access;
-  if (!token) return null;
   const { url, key } = getSupabaseConfig();
-  const response = await fetch(`${url}/auth/v1/user`, {
-    headers: { apikey: key, Authorization: `Bearer ${token}` },
+  let access = cookies.bss_customer_access;
+  if (access) {
+    const check = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: `Bearer ${access}` } });
+    if (check.ok) return check.json();
+  }
+  const refresh = cookies.bss_customer_refresh;
+  if (!refresh) return null;
+  const response = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
+    method: "POST",
+    headers: { apikey: key, "content-type": "application/json" },
+    body: JSON.stringify({ refresh_token: refresh }),
   });
-  if (!response.ok) return null;
-  return response.json();
+  if (!response.ok) { clearCustomerSession(res); return null; }
+  const session = await response.json();
+  setCustomerSession(res, session);
+  return session.user || null;
 }
