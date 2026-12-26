@@ -45,7 +45,7 @@ async function ensureProjects() {
     updated_at timestamptz not null default now()
   )`);
   const {url,key}=getSupabaseConfig();
-  const response=await fetch(url+"/storage/v1/bucket",{method:"POST",headers:{apikey:key,Authorization:`Bearer ${key}`,"Content-Type":"application/json"},body:JSON.stringify({id:BUCKET,name:BUCKET,public:true,file_size_limit:104857600,allowed_mime_types:["image/jpeg","image/png","image/webp","image/heic","video/mp4","video/quicktime","video/webm"]})});
+  const response=await fetch(url+"/storage/v1/bucket",{method:"POST",headers:{apikey:key,Authorization:`Bearer ${key}`,"Content-Type":"application/json"},body:JSON.stringify({id:BUCKET,name:BUCKET,public:true,file_size_limit:52428800,allowed_mime_types:["image/jpeg","image/png","image/webp","image/heic","video/mp4","video/quicktime","video/webm"]})});
   if(!response.ok && response.status!==409) { const body=await response.text(); if(!/already exists|duplicate/i.test(body)) throw new Error("Не удалось подготовить хранилище объектов."); }
 }
 async function removeMedia(paths) {
