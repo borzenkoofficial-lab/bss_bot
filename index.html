@@ -217,11 +217,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 #projects .project-list{gap:10px}
 @media(max-width:370px){#projects .gallery-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#projects .gallery-list>.project-photo .project-cover{aspect-ratio:1.12/1}#projects .gallery-list>.project-photo .project-copy{padding:9px}}
 @media(prefers-reduced-motion:reduce){.live-dot,.map-route,.map-pin,.pulse-bars i{animation:none!important}}
+
+/* BSS monolithic surface system */
+.dispatch-shell{position:relative;isolation:isolate;margin:5px 0 25px;padding:13px 13px 12px;border-radius:34px;background:linear-gradient(148deg,#fffefa 0%,#f4f0e8 52%,#eee9df 100%);border:1px solid rgba(255,255,255,.92);box-shadow:0 18px 38px rgba(65,54,39,.10),0 4px 10px rgba(65,54,39,.045),inset 0 2px 2px rgba(255,255,255,.98),inset 0 -2px 5px rgba(168,154,132,.16)}
+.dispatch-shell:before{content:"";position:absolute;inset:4px;border-radius:29px;pointer-events:none;border:1px solid rgba(255,255,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.82)}
+.dispatch-shell:after{content:"";position:absolute;left:25px;right:25px;bottom:-5px;height:12px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,rgba(218,210,197,.45),rgba(245,241,233,0));filter:blur(3px);z-index:-1}
+.dispatch-card{margin:0;padding:10px 5px 12px;border:0;border-radius:25px;background:transparent;box-shadow:none;overflow:visible}
+.dispatch-card:before{inset:-4px -2px auto;height:130px;border-radius:25px;background:radial-gradient(ellipse at 86% 0%,rgba(217,207,238,.28),transparent 66%)}
+.dispatch-top,.dispatch-date,.dispatch-calendar,.dispatch-map,.dispatch-bottom{position:relative;z-index:1}
+.dispatch-calendar{gap:5px;margin:17px 0 15px;padding:0 1px}
+.dispatch-day{padding:8px 1px 7px;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f7f3ed);border:1px solid rgba(222,214,202,.72);box-shadow:2px 3px 6px rgba(72,60,44,.045),inset 0 1px 0 rgba(255,255,255,.98)}
+.dispatch-day.today{background:linear-gradient(145deg,#393832,#25241f);border-color:rgba(255,255,255,.3);box-shadow:0 4px 8px rgba(41,40,35,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.dispatch-map{padding:14px 11px 10px;border-radius:21px;background:linear-gradient(145deg,#e9e4ee,#f0ecf3);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 3px 8px rgba(104,91,124,.12),inset 0 1px 2px rgba(255,255,255,.96),0 1px 0 rgba(255,255,255,.8)}
+.dispatch-map:before{content:"";position:absolute;inset:4px;border-radius:16px;border:1px solid rgba(255,255,255,.42);pointer-events:none}
+.route-map{filter:drop-shadow(0 1px 0 rgba(255,255,255,.42))}
+.map-foot{padding:0 2px}
+.dispatch-bottom{margin:13px 2px 1px;padding:10px 3px 0;border-top:1px solid rgba(165,153,132,.22)}
+.trust-strip{position:relative;z-index:1;margin:0;padding:12px 1px 2px;gap:0;border-top:1px solid rgba(164,151,130,.24)}
+.trust-strip>div{padding:8px 8px 7px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.trust-strip>div+div{border-left:1px solid rgba(164,151,130,.22)}
+.trust-mark{width:23px;height:23px;margin-bottom:7px;background:linear-gradient(145deg,#f1ebf7,#e5deed);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+.trust-strip b{font-size:10px}.trust-strip small{font-size:8px;line-height:1.35}
+#home .section{position:relative}#home .section-head{align-items:flex-end}#home .section h2{letter-spacing:-.055em}
+#home .service{position:relative;border:1px solid rgba(255,255,255,.68);box-shadow:0 9px 18px rgba(65,54,39,.075),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -2px 3px rgba(91,74,49,.055)}
+#home .service:before{content:"";position:absolute;inset:1px 1px auto;height:45%;border-radius:20px 20px 45% 45%;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent);pointer-events:none}
+#home .service>*{position:relative;z-index:1}
+.home-featured{margin-top:29px}.home-case-list{display:grid;gap:8px}
+.home-case{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border:1px solid rgba(255,255,255,.9);border-radius:18px;color:var(--ink);background:linear-gradient(145deg,#fffefa,#f4f0e8);box-shadow:0 6px 15px rgba(65,54,39,.055),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 2px rgba(157,143,121,.08);transition:transform .2s ease,box-shadow .2s ease}
+.home-case:active{transform:scale(.985);box-shadow:inset 0 2px 6px rgba(65,54,39,.1)}
+.home-case-index{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#e9e1f1,#ded5e9);color:#655779;font-size:10px;font-weight:850}
+.home-case:nth-child(2) .home-case-index{background:linear-gradient(145deg,#e3ecec,#d5e2e2);color:#526a68}
+.home-case:nth-child(3) .home-case-index{background:linear-gradient(145deg,#f6e8c9,#f0dfb9);color:#80652f}
+.home-case-copy{display:grid;gap:4px;min-width:0}.home-case-copy b{font-size:12px;line-height:1.25}.home-case-copy small{font-size:9px;line-height:1.35;color:var(--muted)}
+.home-case-arrow{margin-left:auto;font-size:17px;color:#8a8174}
+#home .contact-card{border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 24px rgba(65,54,39,.07),inset 0 1px 0 rgba(255,255,255,.52),inset 0 -2px 3px rgba(91,74,49,.05)}
+@media(max-width:370px){.dispatch-shell{padding:10px;border-radius:29px}.dispatch-card{padding:9px 3px 10px}.dispatch-day{padding:7px 0 6px}.trust-strip>div{padding:8px 5px}.trust-strip b{font-size:9px}.trust-strip small{font-size:7px}.home-case{gap:9px;padding:11px}}
+@media(prefers-reduced-motion:reduce){.home-case{transition:none!important}}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
 <main>
 <section class="screen active" id="home">
+<div class="dispatch-shell">
 <div class="dispatch-card">
   <div class="dispatch-top">
     <div><div class="dispatch-kicker"><span class="live-dot"></span> БСС · НА СВЯЗИ</div><div class="dispatch-label">Московское время</div></div>
@@ -259,6 +297,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <div><span class="trust-mark">02</span><b>Напрямую</b><small>Без посредников</small></div>
 <div><span class="trust-mark">03</span><b>Москва и МО</b><small>Выезд на объект</small></div>
 </section>
+</div>
 <section class="section"><div class="section-head"><h2>Выберите направление</h2><button class="see" onclick="showScreen('services')">Все услуги <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><div class="cards service-grid">
 <button class="service" onclick="chooseService('Демонтаж')"><span class="mini-tag">01 / РАБОТЫ</span><div><h3>Демонтаж</h3><p>Стяжка, стены, перегородки, отделка</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
 <button class="service" onclick="chooseService('Укладка ламината')"><span class="mini-tag">02 / ПОЛЫ</span><div><h3>Укладка ламината</h3><p>Подготовка основания и монтаж</p></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -268,6 +307,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <button class="service soon soon-tech" type="button" disabled><span class="mini-tag">СКОРО</span><div><h3>Аренда техники</h3><p>Оборудование и техника для объекта</p></div><span class="go">⌁</span></button>
 </div></section>
 
+<section class="section home-featured" id="homeFeatured">
+  <div class="section-head"><div><div class="eyebrow">БСС / РЕАЛЬНЫЕ РАБОТЫ</div><h2>Недавние объекты</h2></div><button class="see" onclick="showScreen('projects')">Все объекты <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
+  <div class="home-case-list">
+    <button class="home-case" type="button" onclick="openCase(2)"><span class="home-case-index">01</span><span class="home-case-copy"><b>Поликлиника №7</b><small>Серпухов · восстановление подвала после подтопления</small></span><span class="home-case-arrow">↗</span></button>
+    <button class="home-case" type="button" onclick="openCase(5)"><span class="home-case-index">02</span><span class="home-case-copy"><b>Производственный цех</b><small>Восстановление колонн, шпаклёвка и окраска</small></span><span class="home-case-arrow">↗</span></button>
+    <button class="home-case" type="button" onclick="openCase(3)"><span class="home-case-index">03</span><span class="home-case-copy"><b>Демонтаж стяжки</b><small>Санкт-Петербург · около 300 м²</small></span><span class="home-case-arrow">↗</span></button>
+  </div>
+</section>
 <section class="section" id="advantages"><div class="section-head"><div><div class="eyebrow">ПОНЯТНЫЙ ПРОЦЕСС</div><h2>Как мы работаем</h2></div></div><div class="principles"><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0m0-4a5 5 0 0 1 6 4"/></svg></span><b>Своя бригада</b><span>Работы выполняют наши специалисты.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 3-3 3 3-3 3"/><path d="m13 8-8 8a2.8 2.8 0 0 0 4 4l8-8"/><path d="m10 11 3 3"/></svg></span><b>Свой инструмент</b><span>Готовы организовать процесс на объекте.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><b>Напрямую</b><span>Без посредников и перепродажи заявок.</span></div><div class="principle"><span class="principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><b>Понятный расчёт</b><span>Согласуем объём и стоимость до начала.</span></div></div></section>
 <div class="contact-card"><div class="eyebrow">ЕСТЬ ЗАДАЧА?</div><h2>Обсудим ваш объект.</h2><p>Оставьте заявку — уточним детали и подготовим расчёт.</p><button class="primary" onclick="showScreen('request')"><span>Оставить заявку</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div>
 <div class="footer">БСС · МОСКВА И МО · СТРОИТЕЛЬНЫЕ РАБОТЫ</div>
