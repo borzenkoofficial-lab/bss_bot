@@ -164,34 +164,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Dispatch home: live Moscow clock, compact calendar and custom route map */
 #home{padding-bottom:8px}
-.dispatch-card{position:relative;overflow:hidden;margin:5px 0 12px;padding:20px 17px 14px;border-radius:27px;background:radial-gradient(ellipse at 82% 28%,rgba(75,107,94,.22),transparent 42%),linear-gradient(145deg,#202725 0%,#171d1c 55%,#202522 100%);color:#f2f1e9;box-shadow:0 18px 38px rgba(24,30,27,.2),inset 0 1px 0 rgba(255,255,255,.07)}
-.dispatch-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 65%);pointer-events:none}
+.dispatch-card{position:relative;overflow:hidden;margin:5px 0 12px;padding:20px 17px 14px;border-radius:27px;background:linear-gradient(145deg,#fffefa 0%,#f7f3ed 100%);color:#302e2a;border:1px solid rgba(224,215,202,.8);box-shadow:0 12px 30px rgba(57,48,35,.075),inset 0 1px 0 rgba(255,255,255,.95)}
+.dispatch-card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 90% 0%,rgba(217,207,238,.32),transparent 48%);pointer-events:none}
 .dispatch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
-.dispatch-kicker{display:flex;align-items:center;gap:7px;color:#c5d0c8;font-size:9px;font-weight:800;letter-spacing:.14em}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#a6d2a6;box-shadow:0 0 0 4px rgba(166,210,166,.12);animation:livePulse 2s ease-out infinite}
-.dispatch-label{margin-top:13px;color:#88948d;font-size:9px;letter-spacing:.07em;text-transform:uppercase}
-.dispatch-clock{font-size:clamp(31px,9vw,42px);line-height:1;font-weight:650;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#f6f3e9;text-shadow:0 2px 18px rgba(210,225,209,.08)}
-.dispatch-date{margin-top:8px;color:#c2c9c1;font-size:11px;letter-spacing:.005em}
+.dispatch-kicker{display:flex;align-items:center;gap:7px;color:#746b7e;font-size:9px;font-weight:800;letter-spacing:.14em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#91ad8e;box-shadow:0 0 0 4px rgba(145,173,142,.15);animation:livePulse 2s ease-out infinite}
+.dispatch-label{margin-top:13px;color:#8a837a;font-size:9px;letter-spacing:.07em;text-transform:uppercase}
+.dispatch-clock{font-size:clamp(31px,9vw,42px);line-height:1;font-weight:700;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#292823;text-shadow:none}
+.dispatch-date{margin-top:8px;color:#777168;font-size:11px;letter-spacing:.005em}
 .dispatch-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 16px}
-.dispatch-day{min-width:0;padding:8px 1px 7px;border:1px solid rgba(218,229,219,.09);border-radius:13px;background:rgba(255,255,255,.035);text-align:center;color:#8f9a92}
+.dispatch-day{min-width:0;padding:8px 1px 7px;border:1px solid #ebe5dc;border-radius:13px;background:rgba(255,255,255,.78);text-align:center;color:#8a837a}
 .dispatch-day span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.04em}
-.dispatch-day b{display:block;margin-top:6px;color:#e8ebe4;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
-.dispatch-day.today{background:#eec45e;border-color:#eec45e;box-shadow:0 5px 14px rgba(238,196,94,.15);color:#34352d}
-.dispatch-day.today b{color:#262a25}
-.dispatch-day.weekend:not(.today){background:rgba(255,255,255,.018);color:#69766e}
-.map-caption{display:flex;justify-content:space-between;align-items:center;color:#87938b;font-size:8px;font-weight:800;letter-spacing:.13em}
-.map-live{display:flex;align-items:center;gap:5px;color:#a6c2ac;font-size:8px;letter-spacing:.08em}
-.map-live i{width:5px;height:5px;border-radius:50%;background:#a6c2ac;box-shadow:0 0 8px #a6c2ac}
-.dispatch-map{position:relative;padding:13px 10px 9px;border:1px solid rgba(226,237,226,.075);border-radius:19px;background:rgba(8,14,12,.25)}
+.dispatch-day b{display:block;margin-top:6px;color:#393630;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.dispatch-day.today{background:#292823;border-color:#292823;box-shadow:0 5px 12px rgba(41,40,35,.13);color:#fffefa}
+.dispatch-day.today b{color:#fffefa}
+.dispatch-day.weekend:not(.today){background:#f1edf6;color:#82768e;border-color:#e9e2f0}
+.map-caption{display:flex;justify-content:space-between;align-items:center;color:#777168;font-size:8px;font-weight:800;letter-spacing:.13em}
+.map-live{display:flex;align-items:center;gap:5px;color:#788d75;font-size:8px;letter-spacing:.08em}
+.map-live i{width:5px;height:5px;border-radius:50%;background:#91ad8e;box-shadow:0 0 7px rgba(145,173,142,.45)}
+.dispatch-map{position:relative;padding:13px 10px 9px;border:1px solid #e6deeb;border-radius:19px;background:linear-gradient(145deg,#f0ebf5,#e9e5ef)}
 .route-map{display:block;width:100%;height:auto;max-height:190px;margin:4px auto 0;overflow:visible}
+.route-map rect{fill:rgba(255,255,255,.18)}
+.route-map .map-streets{stroke:#b9b1c2;opacity:.48}
+.route-map .map-rivers{stroke:#a8bdc9;opacity:.85}
+.route-map .map-labels{fill:#4b4652}
+.route-map .map-compass{stroke:#83788f}
+.route-map #mapDots circle{fill:#aaa0b7;opacity:.28}
 .map-route{stroke-dasharray:4 6;animation:routeFlow 16s linear infinite}
 .map-pin{transform-box:fill-box;transform-origin:center;animation:pinBreath 3s ease-in-out infinite}
 .pin-spb{animation-delay:-.8s}.pin-serp{animation-delay:-1.6s}
-.map-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8b9990;font-size:8px;line-height:1.35}
-.map-key{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;vertical-align:1px}.map-key.yellow{background:#f3c45d;box-shadow:0 0 7px rgba(243,196,93,.6)}
-.dispatch-bottom{display:flex;align-items:center;gap:9px;margin-top:14px;padding:1px 2px 0;color:#a9b4aa;font-size:10px}
-.pulse-bars{height:13px;display:flex;align-items:flex-end;gap:2px}.pulse-bars i{display:block;width:3px;border-radius:3px;background:#a5c4a8;animation:signalBars 1s ease-in-out infinite alternate}.pulse-bars i:nth-child(1){height:5px}.pulse-bars i:nth-child(2){height:10px;animation-delay:-.3s}.pulse-bars i:nth-child(3){height:7px;animation-delay:-.6s}.pulse-bars i:nth-child(4){height:12px;animation-delay:-.15s}
-.dispatch-arrow{margin-left:auto;color:#eac15e;font-size:17px}
+.map-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#777168;font-size:8px;line-height:1.35}
+.map-key{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;vertical-align:1px}.map-key.yellow{background:#e8ad39;box-shadow:0 0 7px rgba(232,173,57,.4)}
+.dispatch-bottom{display:flex;align-items:center;gap:9px;margin-top:14px;padding:1px 2px 0;color:#777168;font-size:10px}
+.pulse-bars{height:13px;display:flex;align-items:flex-end;gap:2px}.pulse-bars i{display:block;width:3px;border-radius:3px;background:#91ad8e;animation:signalBars 1s ease-in-out infinite alternate}.pulse-bars i:nth-child(1){height:5px}.pulse-bars i:nth-child(2){height:10px;animation-delay:-.3s}.pulse-bars i:nth-child(3){height:7px;animation-delay:-.6s}.pulse-bars i:nth-child(4){height:12px;animation-delay:-.15s}
+.dispatch-arrow{margin-left:auto;color:#c18c2d;font-size:17px}
 @keyframes livePulse{0%,100%{box-shadow:0 0 0 4px rgba(166,210,166,.1)}50%{box-shadow:0 0 0 7px rgba(166,210,166,0)}}
 @keyframes routeFlow{to{stroke-dashoffset:-100}}
 @keyframes pinBreath{0%,100%{opacity:.82}50%{opacity:1}}
@@ -228,21 +234,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <svg class="route-map" viewBox="0 0 340 190" role="img" aria-label="Схематичная карта направлений выезда: Москва, Серпухов и Санкт-Петербург">
       <defs>
         <pattern id="mapDots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#82908b" opacity=".22"/></pattern>
-        <linearGradient id="routeGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c65f"/><stop offset="1" stop-color="#9cc8b7"/></linearGradient>
+        <linearGradient id="routeGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ad39"/><stop offset="1" stop-color="#a995c7"/></linearGradient>
         <filter id="pinGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <rect width="340" height="190" rx="14" fill="url(#mapDots)"/>
-      <g class="map-streets" fill="none" stroke="#71817b" stroke-width="1" opacity=".3">
+      <g class="map-streets" fill="none" stroke="#b9b1c2" stroke-width="1" opacity=".48">
         <path d="M-10 34 48 53 89 35 132 51 171 31 216 50 259 32 355 56M-10 76 43 91 83 72 127 92 174 72 221 91 272 72 355 96M-10 124 48 110 91 132 137 111 180 134 222 113 267 137 355 119M-10 166 48 151 94 172 137 151 182 172 228 151 278 174 355 154"/>
         <path d="M30 -8 48 53 43 91 48 151 58 200M105 -8 89 35 83 72 91 132 94 172 100 200M178 -8 171 31 174 72 180 134 182 172 186 200M250 -8 259 32 272 72 267 137 278 174 284 200"/>
       </g>
-      <g class="map-rivers" fill="none" stroke="#5b9c9b" stroke-width="2.2" opacity=".58"><path d="M-8 145C47 130 45 80 96 87s54 43 94 24 68-60 105-48 38 22 58 9"/></g>
+      <g class="map-rivers" fill="none" stroke="#a8bdc9" stroke-width="2.2" opacity=".85"><path d="M-8 145C47 130 45 80 96 87s54 43 94 24 68-60 105-48 38 22 58 9"/></g>
       <path class="map-route" d="M78 42Q128 61 174 91T220 146" fill="none" stroke="url(#routeGlow)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
       <g class="map-pin pin-spb" transform="translate(78 42)"><circle r="9" fill="#f3c45d" opacity=".17"/><circle r="4.3" fill="#f3c45d" filter="url(#pinGlow)"/></g>
       <g class="map-pin pin-msk" transform="translate(174 91)"><circle r="12" fill="#f3c45d" opacity=".17"/><circle r="5" fill="#f3c45d" filter="url(#pinGlow)"/></g>
       <g class="map-pin pin-serp" transform="translate(220 146)"><circle r="8" fill="#9bc7b6" opacity=".2"/><circle r="3.8" fill="#9bc7b6" filter="url(#pinGlow)"/></g>
-      <g class="map-labels" fill="#e9eee9" font-family="Arial,sans-serif" font-size="9" font-weight="600"><text x="89" y="37">Санкт-Петербург</text><text x="186" y="87">Москва</text><text x="231" y="150">Серпухов</text></g>
-      <g class="map-compass" transform="translate(314 23)" fill="none" stroke="#b3c0b9" stroke-width="1"><path d="M0 10 4 0l4 10-4-2z"/><path d="M4 13v5"/></g>
+      <g class="map-labels" fill="#4b4652" font-family="Arial,sans-serif" font-size="9" font-weight="600"><text x="89" y="37">Санкт-Петербург</text><text x="186" y="87">Москва</text><text x="231" y="150">Серпухов</text></g>
+      <g class="map-compass" transform="translate(314 23)" fill="none" stroke="#83788f" stroke-width="1"><path d="M0 10 4 0l4 10-4-2z"/><path d="M4 13v5"/></g>
     </svg>
     <div class="map-foot"><span><i class="map-key yellow"></i> Основные направления</span><span>Другие города — по запросу</span></div>
   </div>
