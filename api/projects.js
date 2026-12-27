@@ -9,6 +9,7 @@ export default async function handler(req,res) {
     return res.status(200).json({ok:true,projects:result.rows});
   } catch(error) {
     console.error("Public projects failed:",error);
-    return res.status(200).json({ok:true,projects:[]});
+    res.setHeader("Cache-Control","no-store, private");
+    return res.status(503).json({ok:false,error:"Портфолио временно недоступно."});
   }
 }
