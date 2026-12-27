@@ -342,3 +342,100 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  #home .section{margin-top:30px}
 }
 @media(prefers-reduced-motion:reduce){#home .live-dot{animation:none!important}}
+
+
+/* BSS monochrome direction — Uber-inspired high-contrast palette */
+:root{
+  --bss-bg:#ffffff;
+  --bss-paper:#ffffff;
+  --bss-paper-2:#f6f6f6;
+  --bss-ink:#000000;
+  --bss-muted:#666666;
+  --bss-line:#e6e6e6;
+  --bss-amber:#000000;
+  --bss-amber-deep:#222222;
+  --bss-lav:#f2f2f2;
+  --bss-blue:#f0f0f0;
+  --bss-rose:#f3f3f3;
+  --bss-green:#e8f7ef;
+  --bss-shadow:0 8px 24px rgba(0,0,0,.06);
+  --bss-radius:16px;
+}
+html,body{background:#fff;color:#000}
+body{letter-spacing:-.02em}
+::selection{background:#cfcfcf;color:#000}
+.top{color:#000}
+.avatar{background:#000;color:#fff}
+.sub,.eyebrow,.dispatch-label,.dispatch-date-caption{color:#737373}
+.round{background:#fff;border-color:#e5e5e5;color:#000}
+.home-intro{background:#f4f4f4}
+.home-intro-label,.home-intro-label strong,.home-intro h1,.home-intro h1 em,
+.home-intro p{color:#000}
+.home-intro-label strong,.home-intro-secondary{background:#fff;color:#000}
+.home-intro-primary,.primary,.submit{background:#000;color:#fff}
+.home-intro-primary svg{stroke:#fff}
+.home-intro-media span{background:rgba(255,255,255,.94);color:#000}
+.dispatch-card,.home-reviews,.principle,.profile-panel,.form-card,.case-sheet,.review-dialog,
+.service-screen-hero,.portfolio-heading,.profile-hero,.request-hero{background:#fff;border-color:#e5e5e5}
+.dispatch-kicker,.dispatch-clock,.dispatch-date,.dispatch-calendar-head,
+.dispatch-day b,.dispatch-bottom{color:#000}
+.live-dot{background:#06a85a;box-shadow:0 0 0 4px rgba(6,168,90,.1)}
+.dispatch-zone span,.dispatch-day.weekend:not(.today),.case-facts span{background:#f1f1f1;color:#333;border-color:#e5e5e5}
+.dispatch-calendar-panel{background:#f7f7f7;border-color:#e8e8e8}
+#home .dispatch-day{background:#fff;border-color:#e6e6e6;color:#737373}
+#home .dispatch-day.today{background:#000;border-color:#000;color:#fff;box-shadow:none}
+#home .dispatch-day.today b,#home .dispatch-day.today span{color:#fff}
+#home .dispatch-day.weekend:not(.today){background:#f3f3f3;border-color:#e8e8e8;color:#666}
+.dispatch-bottom-mark{background:#e8f7ef}
+.dispatch-bottom-mark i{background:#06a85a}
+.dispatch-arrow,.home-case-arrow,.see,.project-more{color:#000}
+.trust-strip>div{background:#fff;border-color:#e6e6e6}
+.trust-mark{color:#000}
+#home .service,#home .service:nth-child(4n+1),#home .service:nth-child(4n+2),
+#home .service:nth-child(4n+3),#home .service:nth-child(4n),
+.service{background:#f5f5f5!important;border:1px solid #ededed;color:#000}
+.service .mini-tag{background:#fff;color:#555}
+.service h3,.service p,.service .go{color:#000}
+.service.soon{background:#f8f8f8!important;border-color:#ddd}
+.home-case{background:#fff;border-color:#e6e6e6}
+.home-case-thumb{background:#ededed}
+.home-case-index{background:#fff;color:#000}
+.home-case-arrow{color:#000}
+.review-overview{background:#f3f3f3}
+.review-score b,.review-overview-copy b,.review-overview-copy button{color:#000}
+.review-overview-copy span,.review-score small{color:#666}
+.review-stars,.review-card-stars{color:#111}
+.review-card{background:#f7f7f7;border-color:#e8e8e8}
+.review-empty{border-color:#ddd;color:#666}
+.principle-icon,.profile-avatar,.profile-hero-mark{background:#f0f0f0;color:#000}
+.contact-card{background:#f4f4f4;border-color:#e5e5e5}
+.contact-card h2,.contact-card p{color:#000}
+.section h2{color:#000}
+.portfolio-heading{background:#f4f4f4}
+.portfolio-stats span,.portfolio-intro,.profile-hero p,.service-screen-hero p{color:#666}
+.portfolio-filter{background:#fff;border-color:#e5e5e5;color:#555}
+.portfolio-filter.active,.nav button.active{background:#000;border-color:#000;color:#fff}
+.project.project-photo,.project.project-text{background:#fff;border-color:#e5e5e5}
+.project-cover{background:#eee}
+.project-icon{background:#f1f1f1;color:#000}
+.auth-tabs{background:#f5f5f5}
+.auth-tab.active{background:#000;color:#fff}
+.field label{color:#555}
+.field input,.field textarea,.field select{background:#fff;border-color:#dcdcdc;color:#000}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.filelabel{background:#f7f7f7;border-color:#ccc;color:#333}
+.notice{background:#e8f7ef;border-color:#ccebd9;color:#17643c}
+.notice.error{background:#fff0ee;border-color:#f0d0ca;color:#8a3025}
+.secondary{background:#f5f5f5;border-color:#e5e5e5;color:#000}
+.bottom{background:transparent!important}
+.nav{background:rgba(255,255,255,.97);border-color:#e6e6e6;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.nav button{color:#666}
+.nav button.active .ico{color:#fff}
+.case-detail,.review-modal,.photo-viewer{background:rgba(0,0,0,.64)}
+.case-close,.review-close{background:#f5f5f5;border-color:#e5e5e5;color:#000}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#000}
+@media(hover:hover){
+  .service:hover{background:#ededed!important}
+  .home-case:hover,.project:hover{border-color:#bdbdbd}
+  .nav button:not(.active):hover{background:#f3f3f3;color:#000}
+}
