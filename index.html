@@ -668,7 +668,7 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 .review-dialog .notice{font-size:10px}
 @media(max-width:380px){#home .review-overview{grid-template-columns:88px 1fr;padding:12px;gap:10px}#home .review-score>b{font-size:27px}#home .review-card{flex-basis:88%}.review-dialog{padding:21px 16px}}
 @media(prefers-reduced-motion:reduce){.review-dialog{animation:none}}
-</style><link rel="stylesheet" href="/assets/bss-redesign.css?v=20261227-home-refresh1"></head>
+</style><link rel="stylesheet" href="/assets/bss-redesign.css?v=20261227-home-refresh2"></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
 
@@ -925,7 +925,15 @@ function decorateServiceCards(){
     art.className="service-art tone-"+visual.tone;
     art.setAttribute("aria-hidden","true");
     art.innerHTML=visual.svg;
-    card.prepend(art);
+    const tag=card.querySelector(".mini-tag");
+    if(tag){
+      const top=document.createElement("span");
+      top.className="service-topline";
+      tag.parentNode.insertBefore(top,tag);
+      top.append(tag,art);
+    }else{
+      card.prepend(art);
+    }
   });
 }
 decorateServiceCards();
