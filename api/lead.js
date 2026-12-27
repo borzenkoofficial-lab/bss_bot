@@ -53,38 +53,66 @@ export default async function handler(req, res) {
     const id = randomUUID();
     const displayId = `BSS-${new Date().getFullYear()}-${randomBytes(3).toString("hex").toUpperCase()}`;
     const source = telegramUser ? "telegram-mini-app" : "web";
-    const inserted = await query(
-      `insert into public.requests
-       (id, display_id, customer_id, customer_name, phone, email, service, address, details, status, source, telegram_user_id)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'new',$10,$11)
-       returning id, display_id, created_at`,
-      [id, displayId, user?.id || null, customer, phone, email, service,
-       String(body.address || "").trim().slice(0,160),
-       String(body.details || "").trim().slice(0,2000), source,
-       telegramUser?.id ? String(telegramUser.id) : null]
-    );
-    const requestId = inserted.rows[0].id;
-
     const photos = Array.isArray(body.photos) ? body.photos.slice(0, 3) : [];
-    const { url, key } = getSupabaseConfig();
-    for (let i = 0; i < photos.length; i++) {
-      const photo = photos[i];
-      if (typeof photo?.data !== "string" || photo.data.length > 2_100_000) continue;
-      const bytes = Buffer.from(photo.data, "base64");
-      if (!bytes.length || bytes.length > 1_500_000) continue;
-      const contentType = photo.type === "image/png" ? "image/png" : "image/jpeg";
-      const extension = contentType === "image/png" ? "png" : "jpg";
-      const path = `${requestId}/photo-${i + 1}.${extension}`;
-      const upload = await fetch(`${url}/storage/v1/object/request-photos/${path}`, {
-        method: "POST",
-        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": contentType, "x-upsert": "false" },
-        body: bytes,
-      });
-      if (!upload.ok) throw new Error("Не удалось сохранить фотографию объекта.");
+    const uploadedPaths = [];
+    let requestInserted = false;
+    try {
+      let storage = null;
+      if (photos.length) storage = getSupabaseConfig();
+      for (let i = 0; i < photos.length; i++) {
+        const photo = photos[i];
+        if (typeof photo?.data !== "string" || photo.data.length > 2_100_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(photo.data)) {
+          throw new Error("Одна из фотографий повреждена. Выберите её ещё раз.");
+        }
+        const bytes = Buffer.from(photo.data, "base64");
+        if (!bytes.length || bytes.length > 1_500_000) throw new Error("Размер фотографии после обработки слишком большой.");
+        const contentType = photo.type === "image/png" ? "image/png" : "image/jpeg";
+        const extension = contentType === "image/png" ? "png" : "jpg";
+        const path = `${id}/photo-${i + 1}.${extension}`;
+        const upload = await fetch(`${storage.url}/storage/v1/object/request-photos/${path}`, {
+          method: "POST",
+          headers: { apikey: storage.key, Authorization: `Bearer ${storage.key}`, "Content-Type": contentType, "x-upsert": "false" },
+          body: bytes,
+        });
+        if (!upload.ok) throw new Error("Не удалось сохранить фотографию объекта.");
+        uploadedPaths.push({ path, contentType });
+      }
+
       await query(
-        "insert into public.request_photos (request_id, storage_path, content_type) values ($1,$2,$3)",
-        [requestId, path, contentType]
+        `insert into public.requests
+         (id, display_id, customer_id, customer_name, phone, email, service, address, details, status, source, telegram_user_id)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'new',$10,$11)`,
+        [id, displayId, user?.id || null, customer, phone, email, service,
+         String(body.address || "").trim().slice(0,160),
+         String(body.details || "").trim().slice(0,2000), source,
+         telegramUser?.id ? String(telegramUser.id) : null]
       );
+      requestInserted = true;
+      for (const photo of uploadedPaths) {
+        await query(
+          "insert into public.request_photos (request_id, storage_path, content_type) values ($1,$2,$3)",
+          [id, photo.path, photo.contentType]
+        );
+      }
+    } catch (error) {
+      if (requestInserted) {
+        await query("delete from public.request_photos where request_id=$1",[id]).catch(cleanupError=>console.error("Request photo metadata cleanup failed:",cleanupError.message));
+        await query("delete from public.requests where id=$1",[id]).catch(cleanupError=>console.error("Incomplete request cleanup failed:",cleanupError.message));
+      }
+      if (uploadedPaths.length) {
+        try {
+          const storage = getSupabaseConfig();
+          const cleanup = await fetch(`${storage.url}/storage/v1/object/request-photos`, {
+            method: "DELETE",
+            headers: { apikey: storage.key, Authorization: `Bearer ${storage.key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ prefixes: uploadedPaths.map(photo=>photo.path) })
+          });
+          if (!cleanup.ok) console.error("Request photo storage cleanup failed:",cleanup.status);
+        } catch (cleanupError) {
+          console.error("Request photo storage cleanup failed:",cleanupError.message);
+        }
+      }
+      throw error;
     }
 
     if (BOT_TOKEN && ADMIN_CHAT_ID) {
