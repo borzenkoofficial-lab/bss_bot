@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="theme-color" content="#f3f0e8"><title>БСС — Администрирование</title>
 <style>
 :root{color-scheme:light;--bg:#f5f1e9;--paper:#fffefa;--ink:#282722;--muted:#6f6b63;--yellow:#f6c453;--lav:#d9cfee;--pink:#f1d9d8;--blue:#d8e3ee;--dark:#292823;--line:#e7e0d5;--shadow:0 10px 28px rgba(57,48,35,.075);--focus:#9678c8}
@@ -110,8 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     </aside>
   </div>
 </main></div>
-<script>document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
-const $=id=>document.getElementById(id);let requests=[],filter="all";
+<script>const $=id=>document.getElementById(id);let requests=[],filter="all";
 let projects=[],draftMedia=[];
 function showEditor(project=null){
   $("projectForm").reset();$("projectId").value=project?.id||"";$("editorTitle").textContent=project?"Редактировать объект":"Новый объект";
