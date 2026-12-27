@@ -69,6 +69,43 @@ input,textarea,select{background:#f8f7f3!important;color:#292925!important;borde
 .review-admin-stars,.pill,.status,.badge{color:#4a4943!important}
 .review-admin-actions .approve,.review-admin-actions .danger,.danger{background:linear-gradient(145deg,#e9e7e0,#dcdad3)!important;color:#393833!important}
 
+
+/* EDITORIAL CLEANUP — restrained admin UI */
+:root{--bg:#f1efe9;--paper:#fbfaf7;--ink:#292925;--muted:#77746d;--line:#dedbd3;--shadow:none;--focus:#77746d}
+html,body{background:#f1efe9!important;color:#292925!important}
+*{text-shadow:none!important}
+.hero,.login,.project-editor,.item,.stat,.review-admin-item,.section-head,.toolbar,.filters,.empty,.loading,
+.project-admin-item,.review-admin-item{
+ background:#fbfaf7!important;background-image:none!important;border:1px solid #dedbd3!important;
+ border-radius:14px!important;box-shadow:none!important
+}
+.hero{background:#ebe9e2!important}
+.hero h2,.hero p{color:#292925!important}
+.logo{background:#e7e5de!important;color:#292925!important;border-radius:10px!important;box-shadow:none!important}
+.btn,.filter,.review-admin-actions button,.editor-actions button,.icon-btn{
+ background:#fbfaf7!important;background-image:none!important;color:#33322e!important;
+ border:1px solid #dedbd3!important;border-radius:10px!important;box-shadow:none!important;transition:none!important
+}
+button.active,.filter.active,.btn.primary,.login button,.editor-actions #saveProject{
+ background:#33332f!important;color:#fff!important;border-color:#33332f!important
+}
+input,textarea,select,#projectForm input:not([type=checkbox]):not([type=file]),#projectForm textarea{
+ background:#fbfaf7!important;background-image:none!important;color:#292925!important;
+ border:1px solid #dedbd3!important;border-radius:10px!important;box-shadow:none!important
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #77746d!important;outline-offset:1px!important;box-shadow:none!important}
+.pill,.pill.new,.pill.in_progress,.pill.waiting,.pill.done,.pill.rejected{
+ background:#efede7!important;color:#494842!important;border:1px solid #dedbd3!important
+}
+.review-admin-actions .approve,.review-admin-actions .danger,.danger{
+ background:#efede7!important;color:#393833!important;border:1px solid #dedbd3!important
+}
+.upload-zone{background:#fbfaf7!important;background-image:none!important;border:1px dashed #aaa79e!important;border-radius:12px!important}
+.upload-plus,.toggle-line,.media-tile{background:#efede7!important;background-image:none!important;box-shadow:none!important}
+.project-admin-cover,.photos img{border-radius:8px!important;box-shadow:none!important}
+button:active,.btn:active{transform:none!important;box-shadow:none!important}
+button,a{transition:none!important;animation:none!important;filter:none!important}
+
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">БСС</div><div><div class="eyebrow">BSS / CONTROL</div><h1>Панель управления</h1></div></div><button class="btn hide" id="logout">Выйти ↗</button></header>
 <section class="login" id="login"><div class="eyebrow">ЗАКРЫТЫЙ ДОСТУП</div><h2>Вход администратора</h2><p>Панель заявок БСС. Доступ только по паролю.</p><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль администратора" required><button>ВОЙТИ В ПАНЕЛЬ →</button></form><div class="error" id="loginError"></div></section>
