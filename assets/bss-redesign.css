@@ -660,3 +660,7 @@ html,body{background:var(--bss-bg);color:var(--bss-ink)}
 .home-sticky-cta{background:#111!important;color:#fff!important;border-color:#111!important}
 @media(min-width:520px){.app{box-shadow:0 15px 50px rgba(0,0,0,.055)!important}}
 @media(prefers-reduced-motion:reduce){.screen.active{animation:none!important}.service,.project,.principle,.nav button,.nav button .ico{transition:none!important}}
+
+
+/* Portfolio infrastructure state: readable without replacing saved cards */
+.portfolio-load-warning{margin:0 0 12px;padding:11px 13px;border:1px solid #e3e3e3;border-radius:12px;background:#f7f7f7;color:#555;font-size:11px;line-height:1.45}
