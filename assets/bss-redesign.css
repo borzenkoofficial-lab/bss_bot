@@ -259,3 +259,86 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 #homeFeatured .home-case-thumb .home-case-index{z-index:1}
 #homeFeatured .home-case-thumb.photo-unavailable:after{content:"БСС";position:absolute;inset:0;display:grid;place-items:center;color:#625b50;font-size:11px;font-weight:850;background:var(--bss-blue)}
 .bottom{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+
+/* Home audit + dispatch widget refinement */
+#home .dispatch-shell{margin:0 0 4px}
+#home .dispatch-card{margin:0;padding:16px 16px 13px;border:1px solid var(--bss-line);border-radius:20px;background:var(--bss-paper);box-shadow:0 8px 22px rgba(48,42,31,.045);color:var(--bss-ink)}
+#home .dispatch-card:before{display:none}
+.dispatch-brandline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#home .dispatch-kicker{display:flex;align-items:center;gap:8px;color:#514b58;font-size:9px;font-weight:850;letter-spacing:.11em}
+#home .live-dot{width:7px;height:7px;flex:0 0 7px;background:#78916e;border-radius:50%;box-shadow:0 0 0 4px rgba(120,145,110,.12);animation:dispatchLive 2.4s ease-out infinite}
+.dispatch-zone{display:flex;align-items:center;gap:6px;color:var(--bss-muted);font-size:8px;font-weight:800;letter-spacing:.09em}
+.dispatch-zone span{padding:5px 7px;border-radius:7px;background:var(--bss-blue);color:#4b606a;font-size:8px;letter-spacing:.02em}
+.dispatch-mainline{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:17px}
+.dispatch-clock-wrap{display:grid;gap:5px;min-width:0}
+#home .dispatch-label{margin:0;color:#918a80;font-size:8px;font-weight:800;letter-spacing:.12em}
+#home .dispatch-clock{display:flex;align-items:flex-start;gap:4px;color:var(--bss-ink);font-size:clamp(43px,12vw,55px);line-height:.92;font-weight:760;letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+.dispatch-seconds{padding-top:5px;color:#928b80;font-size:16px;line-height:1;font-weight:650;letter-spacing:-.035em}
+.dispatch-date-wrap{display:grid;justify-items:end;gap:5px;max-width:48%;padding-bottom:2px;text-align:right}
+#home .dispatch-date{margin:0;color:var(--bss-ink);font-size:11px;line-height:1.35;font-weight:750;letter-spacing:-.015em}
+.dispatch-date-caption{color:#999187;font-size:7px;font-weight:800;letter-spacing:.1em}
+.dispatch-calendar-panel{margin-top:16px;padding:11px 10px 9px;border:1px solid #e9e3d9;border-radius:14px;background:var(--bss-paper-2)}
+.dispatch-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 9px;color:var(--bss-ink);font-size:10px;font-weight:800;text-transform:capitalize}
+.dispatch-calendar-head span+span{color:#999187;font-size:7px;font-weight:800;letter-spacing:.12em}
+#home .dispatch-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0}
+#home .dispatch-day{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;min-height:53px;padding:6px 1px;border:1px solid #e9e3d9;border-radius:9px;background:#fffefa;color:#8b847a}
+#home .dispatch-day span{font-size:8px;line-height:1;font-weight:800;letter-spacing:.02em}
+#home .dispatch-day b{margin:0;color:var(--bss-ink);font-size:13px;line-height:1;font-weight:760}
+#home .dispatch-day.weekend:not(.today){background:#f1edf5;border-color:#e8e0ef;color:#82768e}
+#home .dispatch-day.today{background:var(--bss-lav);border-color:#d7cce7;color:#42394f;box-shadow:inset 0 0 0 1px rgba(111,91,139,.08)}
+#home .dispatch-day.today b{color:#42394f}
+#home .dispatch-bottom{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bss-line);color:#6e695f;font-size:9px;line-height:1.3}
+.dispatch-bottom-mark{display:grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border-radius:6px;background:var(--bss-green)}
+.dispatch-bottom-mark i{width:6px;height:6px;border-radius:50%;background:#78916e}
+#home .dispatch-arrow{margin-left:auto;color:#76658e;font-size:14px}
+@keyframes dispatchLive{0%,100%{box-shadow:0 0 0 4px rgba(120,145,110,.12)}50%{box-shadow:0 0 0 6px rgba(120,145,110,.04)}}
+
+/* Consistent home rhythm and iPhone-width safeguards */
+#home .section{margin-top:25px}
+#home .section-head{gap:10px;align-items:center}
+#home .section-head>div{min-width:0}
+#home .section h2{font-size:19px;line-height:1.12}
+#home .see{flex:0 0 auto;white-space:nowrap;font-size:9px}
+#home .trust-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;padding:0;border:0}
+#home .trust-strip>div{display:block;min-width:0;padding:9px 8px;border:1px solid var(--bss-line);border-radius:11px;background:var(--bss-paper)}
+#home .trust-mark{display:block;margin-bottom:5px;color:#88799b;font-size:7px}
+#home .trust-strip b{display:block;font-size:9px;line-height:1.2}
+#home .trust-strip small{display:block;margin-top:4px;font-size:8px;line-height:1.3;color:var(--bss-muted)}
+#home .cards.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px}
+#home .service{min-width:0;min-height:142px}
+#home .service h3{overflow-wrap:anywhere}
+#home .home-case{min-width:0;grid-template-columns:74px minmax(0,1fr) 16px}
+#home .home-case-copy b,#home .home-case-copy small{overflow-wrap:anywhere}
+#home .home-reviews .section-head{align-items:flex-start}
+#home .home-reviews .section-head .see{max-width:112px;white-space:normal;text-align:right;line-height:1.25}
+#home .principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#home .principle{min-width:0}
+#home .contact-card{margin-top:23px}
+#home .footer{margin-top:16px;padding-bottom:4px}
+@media(max-width:370px){
+ #home .dispatch-card{padding:14px 12px 12px}
+ #home .dispatch-mainline{gap:6px;margin-top:15px}
+ #home .dispatch-clock{font-size:41px}
+ #home .dispatch-seconds{font-size:13px}
+ #home .dispatch-date-wrap{max-width:46%}
+ #home .dispatch-date{font-size:10px}
+ #home .dispatch-calendar-panel{padding:9px 7px 8px}
+ #home .dispatch-calendar{gap:3px}
+ #home .dispatch-day{min-height:49px}
+ #home .trust-strip{gap:5px}
+ #home .trust-strip>div{padding:8px 6px}
+ #home .trust-strip b{font-size:8px}
+ #home .trust-strip small{font-size:7px}
+ #home .service{min-height:132px;padding:10px}
+ #home .service h3{font-size:15px}
+ #home .home-case{grid-template-columns:66px minmax(0,1fr) 14px;gap:8px}
+ #home .home-case-thumb{width:66px;min-width:66px;height:58px}
+}
+@media(min-width:700px){
+ #home .dispatch-card{padding:20px}
+ #home .dispatch-clock{font-size:58px}
+ #home .dispatch-day{min-height:60px}
+ #home .section{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){#home .live-dot{animation:none!important}}
