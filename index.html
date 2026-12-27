@@ -694,6 +694,76 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .tone-sand,.tone-blue,.tone-lavender,.tone-rose,.tone-yellow,.tone-neutral{background:linear-gradient(145deg,#f5f4ef,#dedcd5)!important;color:#383732!important}
 .review-card-stars,.review-stars,.rating-star{color:#4b4a45!important}
 
+
+/* EDITORIAL CLEANUP — remove decorative AI-style treatments */
+:root{--bg:#f1efe9;--paper:#fbfaf7;--ink:#292925;--muted:#77746d;--line:#dedbd3;--shadow:none}
+html,body{background:#f1efe9!important;color:#292925!important}
+*{text-shadow:none!important}
+.hero,.contact-card,.service-screen-hero,.portfolio-heading,.profile-hero,.request-hero,
+.dispatch-shell,.dispatch-card,.trust-strip,.service,.project,.home-case,.principle,
+.form-card,.profile-panel,.case-sheet,.review-overview,.review-card,.review-empty,
+.review-dialog,.history-item,.history-status,.auth-tabs,.stat,.item,.project-editor,
+.project-admin-item,.review-admin-item,.login,.empty{
+ background:#fbfaf7!important;
+ background-image:none!important;
+ border:1px solid #dedbd3!important;
+ border-radius:14px!important;
+ box-shadow:none!important;
+}
+#home .dispatch-shell,#home .dispatch-card{background:#fbfaf7!important}
+#home .dispatch-shell:before,#home .dispatch-shell:after,
+#home .dispatch-card:before,#home .home-case:before,
+#home .service:before,.hero-art,.hero-art .orb{display:none!important;content:none!important}
+#home .service-grid>.service,
+.screen:not(#home) .service-grid>.service,
+.service,.service:nth-child(n),.service:nth-child(4n+1),.service:nth-child(4n+2),.service:nth-child(4n+3),.service:nth-child(4n){
+ background:#fbfaf7!important;background-image:none!important;color:#292925!important;
+ border:1px solid #dedbd3!important;box-shadow:none!important;transform:none!important;filter:none!important;opacity:1!important
+}
+.service .mini-tag,.service .go,.project-icon,.principle-icon,.trust-mark,
+.home-case-index,.home-case-arrow,.review-score,.review-avatar,.review-card .review-avatar,
+.case-facts span,.service-visual,.tone-sand,.tone-blue,.tone-lavender,.tone-rose,.tone-yellow,.tone-neutral{
+ background:#efede7!important;background-image:none!important;color:#494842!important;
+ border:1px solid #dedbd3!important;box-shadow:none!important;filter:none!important
+}
+.hero,.contact-card,.service-screen-hero,.portfolio-heading,.profile-hero,.request-hero{
+ color:#292925!important;background:#ebe9e2!important
+}
+.hero p,.contact-card p{color:#5f5d57!important}
+.primary,.submit,.hero-cta,.review-submit,.nav button.active,.day.active{
+ background:#33332f!important;background-image:none!important;color:#fff!important;
+ border:1px solid #33332f!important;box-shadow:none!important;filter:none!important
+}
+.secondary,.round,.backtop,.portfolio-filter,.auth-tab,.day,.field input,.field textarea,.field select,
+.review-close,.rating-picker button,.filelabel{
+ background:#fbfaf7!important;background-image:none!important;border:1px solid #dedbd3!important;
+ color:#292925!important;box-shadow:none!important
+}
+.portfolio-filter.active,.auth-tab.active,.rating-picker button.active{
+ background:#e7e5de!important;color:#292925!important;border-color:#c9c6bd!important;box-shadow:none!important
+}
+.bottom{background:#f1efe9!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav{background:#fbfaf7!important;background-image:none!important;border:1px solid #d8d5cd!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav button{color:#68665f!important}.nav button.active{color:#fff!important}
+.review-modal{background:rgba(35,34,30,.42)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.review-dialog{background:#fbfaf7!important;background-image:none!important;box-shadow:none!important;animation:none!important;border:1px solid #dedbd3!important;border-radius:16px!important}
+.review-card:nth-child(n){background:#fbfaf7!important;background-image:none!important}
+.review-card-stars,.review-stars,.rating-star{color:#55534e!important}
+.live-dot{box-shadow:none!important;filter:none!important}
+.pulse-bars{opacity:.35!important;filter:none!important}
+button,a,.service,.project,.home-case,.nav button,.review-dialog,.backtop{
+ transition:none!important;animation:none!important;filter:none!important
+}
+button:active,.service:active,.project:active,.home-case:active,.nav button:active{
+ transform:none!important;box-shadow:none!important
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid #77746d!important;outline-offset:2px!important;box-shadow:none!important
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#77746d!important;box-shadow:none!important}
+#home .service-grid>.service .go{background:#efede7!important}
+#home .review-score{background:#efede7!important}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
