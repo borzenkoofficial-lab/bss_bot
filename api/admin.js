@@ -9,6 +9,40 @@ const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const STATUSES = new Set(["new", "in_progress", "waiting", "done", "rejected"]);
 const BUCKET = "project-media";
 
+let loginRateTableReady;
+async function ensureLoginRateTable(){
+  if(!loginRateTableReady){
+    loginRateTableReady=query(`create table if not exists public.admin_login_attempts(
+      fingerprint text primary key,
+      window_started_at timestamptz not null default now(),
+      attempts integer not null default 0,
+      blocked_until timestamptz
+    )`).catch(error=>{loginRateTableReady=null;throw error;});
+  }
+  return loginRateTableReady;
+}
+function loginFingerprint(req){
+  const forwarded=String(req.headers["x-real-ip"]||req.headers["x-forwarded-for"]||"").split(",")[0].trim().slice(0,128);
+  return createHmac("sha256",SESSION_SECRET).update(forwarded||"unknown-client").digest("hex");
+}
+async function loginIsBlocked(fingerprint){
+  await ensureLoginRateTable();
+  const result=await query("select blocked_until from public.admin_login_attempts where fingerprint=$1",[fingerprint]);
+  const blockedUntil=result.rows[0]?.blocked_until?new Date(result.rows[0].blocked_until).getTime():0;
+  return Number.isFinite(blockedUntil)&&blockedUntil>Date.now()?blockedUntil:0;
+}
+async function recordLoginFailure(fingerprint){
+  await query(`insert into public.admin_login_attempts(fingerprint,window_started_at,attempts,blocked_until)
+    values($1,now(),1,null)
+    on conflict(fingerprint) do update set
+      attempts=case when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then 1 else public.admin_login_attempts.attempts+1 end,
+      window_started_at=case when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then now() else public.admin_login_attempts.window_started_at end,
+      blocked_until=case
+        when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then null
+        when public.admin_login_attempts.attempts+1>=5 then now()+interval '15 minutes'
+        else null end`,[fingerprint]);
+}
+
 function sign(value) { return createHmac("sha256", SESSION_SECRET).update(value).digest("base64url"); }
 function safeEqual(a, b) { const aa=Buffer.from(String(a)); const bb=Buffer.from(String(b)); return aa.length===bb.length && timingSafeEqual(aa,bb); }
 function cookieValue(header="") { const item=header.split(";").map(v=>v.trim()).find(v=>v.startsWith(COOKIE+"=")); return item?decodeURIComponent(item.slice(COOKIE.length+1)):""; }
@@ -71,9 +105,19 @@ export default async function handler(req,res) {
     let body;
     try { body=typeof req.body==="string"?JSON.parse(req.body):req.body||{}; } catch { return res.status(400).json({ok:false,error:"Некорректные данные."}); }
     if(body.action==="login") {
+      const fingerprint=loginFingerprint(req);
+      const blockedUntil=await loginIsBlocked(fingerprint);
+      if(blockedUntil){
+        res.setHeader("Retry-After",String(Math.max(1,Math.ceil((blockedUntil-Date.now())/1000))));
+        return res.status(429).json({ok:false,error:"Слишком много попыток входа. Повторите через 15 минут."});
+      }
       const supplied=createHmac("sha256",SESSION_SECRET).update(String(body.password||"")).digest();
       const expected=createHmac("sha256",SESSION_SECRET).update(PASSWORD).digest();
-      if(!timingSafeEqual(supplied,expected))return res.status(401).json({ok:false,error:"Неверный пароль."});
+      if(!timingSafeEqual(supplied,expected)){
+        await recordLoginFailure(fingerprint);
+        return res.status(401).json({ok:false,error:"Неверный пароль."});
+      }
+      await query("delete from public.admin_login_attempts where fingerprint=$1",[fingerprint]);
       setSession(res);return res.status(200).json({ok:true});
     }
     if(body.action==="logout"){clearSession(res);return res.status(200).json({ok:true});}
