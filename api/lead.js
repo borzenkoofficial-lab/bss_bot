@@ -64,10 +64,13 @@ export default async function handler(req, res) {
         if (typeof photo?.data !== "string" || photo.data.length > 2_100_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(photo.data)) {
           throw new Error("Одна из фотографий повреждена. Выберите её ещё раз.");
         }
+        if (photo.data.length % 4 !== 0) throw new Error("Одна из фотографий повреждена. Выберите её ещё раз.");
         const bytes = Buffer.from(photo.data, "base64");
-        if (!bytes.length || bytes.length > 1_500_000) throw new Error("Размер фотографии после обработки слишком большой.");
-        const contentType = photo.type === "image/png" ? "image/png" : "image/jpeg";
-        const extension = contentType === "image/png" ? "png" : "jpg";
+        if (!bytes.length || bytes.length > 1_500_000 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) {
+          throw new Error("Фотография не прошла проверку. Выберите изображение ещё раз.");
+        }
+        const contentType = "image/jpeg";
+        const extension = "jpg";
         const path = `${id}/photo-${i + 1}.${extension}`;
         const upload = await fetch(`${storage.url}/storage/v1/object/request-photos/${path}`, {
           method: "POST",
