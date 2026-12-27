@@ -668,6 +668,32 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 .review-dialog .notice{font-size:10px}
 @media(max-width:380px){#home .review-overview{grid-template-columns:88px 1fr;padding:12px;gap:10px}#home .review-score>b{font-size:27px}#home .review-card{flex-basis:88%}.review-dialog{padding:21px 16px}}
 @media(prefers-reduced-motion:reduce){.review-dialog{animation:none}}
+
+/* BSS MONOCHROME DESIGN SYSTEM */
+:root{color-scheme:light;--bg:#f1efe9;--paper:#fbfaf7;--ink:#292925;--muted:#77746d;--yellow:#393936;--yellow2:#55534e;--lav:#e6e4de;--pink:#e6e4de;--blue:#e3e2dc;--line:#dedbd3;--dark:#292925;--shadow:0 12px 30px rgba(35,34,30,.075);--surface-2:#e9e7e0;--success:#e4e3dc;--danger:#e8e5df;--focus:#77746d}
+body,html{background:var(--bg);color:var(--ink)}
+.avatar,.profile-avatar{background:linear-gradient(145deg,#f7f6f2,#d9d7d0)!important;color:#35342f!important}
+.hero,.contact-card{background:linear-gradient(145deg,#e7e5df,#d8d6cf)!important;color:#292925!important;border:1px solid rgba(255,255,255,.82);box-shadow:0 14px 32px rgba(35,34,30,.09),inset 0 1px 0 rgba(255,255,255,.9)}
+.hero p,.contact-card p{color:#5d5b55!important}
+.hero-art .orb,.hero-art .orb.a,.hero-art .orb.b,.hero-art .orb.c{background:linear-gradient(145deg,#f8f7f3,#c9c7c0)!important}
+.hero-cta,.primary{background:linear-gradient(145deg,#3b3a36,#252521)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 6px 15px rgba(35,34,30,.16),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.service,.service:nth-child(n),.service:nth-child(4n+1),.service:nth-child(4n+2),.service:nth-child(4n+3),.service:nth-child(4n){background:linear-gradient(145deg,#f8f7f3,#e5e3dc)!important;color:#292925!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 18px rgba(35,34,30,.065),inset 0 1px 0 #fff!important}
+.service p,.service small,.service .go,.mini-tag{color:#5f5d57!important}
+.mini-tag{background:rgba(255,255,255,.68)!important}
+.project-icon,.project:nth-child(2) .project-icon,.project:nth-child(3) .project-icon,.principle-icon,.case-close,.case-facts span,.auth-tabs,.history-item,.history-status{background:linear-gradient(145deg,#f1f0eb,#e1dfd8)!important;color:#45443f!important}
+.principle,.project,.form-card,.profile-panel,.case-sheet,.review-card,.review-empty{background:linear-gradient(145deg,#fffefa,#f0eee8)!important;border-color:rgba(255,255,255,.92)!important;box-shadow:0 8px 22px rgba(35,34,30,.055),inset 0 1px 0 #fff!important}
+.day,.round,.secondary,.field input,.field textarea,.field select,.filelabel{background:#f8f7f3!important;border-color:#dedbd3!important;color:#292925!important}
+.day.active,.nav button.active,.submit{background:linear-gradient(145deg,#393936,#22221f)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+.day.active b{color:#fff!important}
+.bottom{background:linear-gradient(180deg,rgba(241,239,233,0),rgba(241,239,233,.55) 28%,rgba(241,239,233,.9))!important}
+.nav{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(224,222,215,.76))!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 14px 36px rgba(35,34,30,.13),inset 0 1px 0 #fff!important}
+.nav button{color:#68665f!important}.nav button.active{color:#fff!important}.nav button.active .ico{color:#fff!important;filter:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#77746d!important}
+::selection{background:#d9d7d0;color:#292925}
+.notice,.notice.error{background:#e8e6df!important;color:#393833!important}
+.tone-sand,.tone-blue,.tone-lavender,.tone-rose,.tone-yellow,.tone-neutral{background:linear-gradient(145deg,#f5f4ef,#dedcd5)!important;color:#383732!important}
+.review-card-stars,.review-stars,.rating-star{color:#4b4a45!important}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
