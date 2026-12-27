@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
-<meta name="theme-color" content="#f5f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="БСС"><link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="БСС — строительные и отделочные работы. Москва и Московская область.">
+<meta name="theme-color" content="#f3f0e8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="БСС"><link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="БСС — строительные и отделочные работы. Москва и Московская область.">
 <title>БСС — работы и проекты</title>
 <script src="https://telegram.org/js/telegram-web-app.js">
 </script>
@@ -668,11 +668,25 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 .review-dialog .notice{font-size:10px}
 @media(max-width:380px){#home .review-overview{grid-template-columns:88px 1fr;padding:12px;gap:10px}#home .review-score>b{font-size:27px}#home .review-card{flex-basis:88%}.review-dialog{padding:21px 16px}}
 @media(prefers-reduced-motion:reduce){.review-dialog{animation:none}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/bss-redesign.css?v=20261227"></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
+
 <main>
 <section class="screen active" id="home">
+<section class="home-intro" aria-labelledby="homeIntroTitle">
+  <div class="home-intro-copy">
+    <div class="home-intro-label"><strong>БСС</strong><span>Своя команда · Москва и МО</span></div>
+    <h1 id="homeIntroTitle">Демонтаж, полы и отделка <em>напрямую.</em></h1>
+    <p>Укладка ламината, наливные полы и отделка. Своя бригада и инструмент — без посредников.</p>
+    <div class="home-intro-actions">
+      <button type="button" class="home-intro-primary" onclick="showScreen('request')">Обсудить объект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      <button type="button" class="home-intro-secondary" onclick="showScreen('projects')">Наши работы</button>
+    </div>
+  </div>
+  <div class="home-intro-media" data-photo="shop"><img alt="Реальный объект БСС — отделочные работы" loading="eager"><span>РЕАЛЬНЫЙ ОБЪЕКТ · ОТДЕЛКА</span></div>
+</section>
+
 <div class="dispatch-shell">
 <div class="dispatch-card">
   <div class="dispatch-top">
@@ -701,9 +715,9 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <section class="section home-featured" id="homeFeatured">
   <div class="section-head"><div><div class="eyebrow">БСС / РЕАЛЬНЫЕ РАБОТЫ</div><h2>Недавние объекты</h2></div><button class="see" onclick="showScreen('projects')">Все объекты <svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
   <div class="home-case-list">
-    <button class="home-case" type="button" onclick="openCase(2)"><span class="home-case-index">01</span><span class="home-case-copy"><b>Поликлиника №7</b><small>Серпухов · восстановление подвала после подтопления</small></span><span class="home-case-arrow">↗</span></button>
-    <button class="home-case" type="button" onclick="openCase(5)"><span class="home-case-index">02</span><span class="home-case-copy"><b>Производственный цех</b><small>Восстановление колонн, шпаклёвка и окраска</small></span><span class="home-case-arrow">↗</span></button>
-    <button class="home-case" type="button" onclick="openCase(3)"><span class="home-case-index">03</span><span class="home-case-copy"><b>Демонтаж стяжки</b><small>Санкт-Петербург · около 300 м²</small></span><span class="home-case-arrow">↗</span></button>
+    <button class="home-case" type="button" onclick="openCase(2)"><span class="home-case-thumb" data-photo="clinic"><img alt="Подвал поликлиники №7 после демонтажа штукатурки" loading="lazy"><span class="home-case-index">01</span></span><span class="home-case-copy"><b>Поликлиника №7</b><small>Серпухов · восстановление подвала после подтопления</small></span><span class="home-case-arrow">↗</span></button>
+    <button class="home-case" type="button" onclick="openCase(5)"><span class="home-case-thumb" data-photo="shop"><img alt="Производственный цех — восстановление колонн и окраска" loading="lazy"><span class="home-case-index">02</span></span><span class="home-case-copy"><b>Производственный цех</b><small>Восстановление колонн, шпаклёвка и окраска</small></span><span class="home-case-arrow">↗</span></button>
+    <button class="home-case" type="button" onclick="openCase(3)"><span class="home-case-thumb home-case-thumb--empty"><span class="home-case-index">03</span><span class="home-case-placeholder">300 м²</span></span><span class="home-case-copy"><b>Демонтаж стяжки</b><small>Санкт-Петербург · около 300 м²</small></span><span class="home-case-arrow">↗</span></button>
   </div>
 </section>
 
@@ -775,7 +789,7 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <p class="profile-note" id="profileNote">Создайте аккаунт, чтобы сохранять профиль и видеть историю заявок на разных устройствах.</p>
 </div>
 <div class="contact-card"><div class="eyebrow">НУЖНА ПОМОЩЬ?</div><h2>Обсудим ваш объект.</h2><p>Оставьте заявку, и мы свяжемся с вами.</p><button class="primary" onclick="showScreen('request')"><span>Оставить заявку</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div>
-</section></section>
+</section>
 <section class="screen" id="request"><button class="backtop" onclick="showScreen('home')"><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> На главную</button><div class="form-card"><div class="request-hero"><div class="eyebrow">БСС / НОВЫЙ ПРОЕКТ</div><h2>Заявка на<br>работы.</h2><p>Опишите объект — мы уточним детали, оценим объём и согласуем дальнейшие действия.</p><div class="request-steps"><span><b>01</b> Данные</span><span><b>02</b> Объект</span><span><b>03</b> Отправка</span></div></div><form id="leadForm">
 <div class="form-section-label"><span>01</span><div><b>Контактные данные</b><small>Как с вами связаться</small></div></div>
 <div class="field"><label for="name">Как к вам обращаться *</label><input id="name" name="name" autocomplete="name" placeholder="Ваше имя" required maxlength="80"></div>
@@ -810,7 +824,6 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" onclick="if(event.target===this)closePhotoViewer()"><button class="viewer-close" type="button" aria-label="Закрыть фотографию" onclick="closePhotoViewer()">×</button><button class="viewer-arrow viewer-prev" type="button" aria-label="Предыдущая фотография" onclick="stepPhoto(-1)">‹</button><figure class="viewer-figure"><img id="viewerImage" alt=""><figcaption id="viewerCaption"></figcaption></figure><button class="viewer-arrow viewer-next" type="button" aria-label="Следующая фотография" onclick="stepPhoto(1)">›</button><div class="viewer-count" id="viewerCount"></div></div><div class="case-detail" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceTitle" onclick="if(event.target===this)closeService()"><div class="case-sheet"><button class="case-close" aria-label="Закрыть" onclick="closeService()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="service-visual" id="serviceVisual" aria-hidden="true"></div><div class="eyebrow" id="serviceCategory">БСС / УСЛУГИ</div><h2 id="serviceTitle"></h2><div class="case-facts" id="serviceFacts"></div><p id="serviceDescription"></p><button class="primary" onclick="requestThisService()"><span>Оставить заявку на эту услугу</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div></div>
 <script src="/assets/gallery.js"></script>
 <script>
-document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1&&!document.getElementById("photoViewer")?.classList.contains("open"))e.preventDefault();},{passive:false});
 function hydrateGallery(){document.querySelectorAll("[data-photo]").forEach(card=>{const img=card.querySelector("img");const src=window.BSS_GALLERY?.[card.dataset.photo];if(img&&src)img.src=src;});}
 hydrateGallery();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
