@@ -4,17 +4,27 @@ import { query } from "./_db.js";
 let ready=false;
 async function ensureReviews(){
  if(ready)return;
- await query(`create table if not exists public.reviews (
-  id uuid primary key default gen_random_uuid(),
-  reviewer_name varchar(60) not null,
-  rating smallint not null check (rating between 1 and 5),
-  body varchar(1200) not null,
-  published boolean not null default false,
-  fingerprint char(64),
-  created_at timestamptz not null default now()
- )`);
- await query("create index if not exists reviews_public_created_idx on public.reviews(published,created_at desc)");
- await query("create index if not exists reviews_fingerprint_created_idx on public.reviews(fingerprint,created_at desc)");
+ try {
+  await query(`create table if not exists public.reviews (
+   id uuid primary key default gen_random_uuid(),
+   reviewer_name varchar(60) not null,
+   rating smallint not null check (rating between 1 and 5),
+   body varchar(1200) not null,
+   published boolean not null default false,
+   fingerprint char(64),
+   created_at timestamptz not null default now()
+  )`);
+ } catch(error) {
+  // Concurrent cold starts can race while PostgreSQL creates the table's row type.
+  if(!["23505","42P07","42710"].includes(error.code))throw error;
+ }
+ for(const statement of [
+  "create index if not exists reviews_public_created_idx on public.reviews(published,created_at desc)",
+  "create index if not exists reviews_fingerprint_created_idx on public.reviews(fingerprint,created_at desc)"
+ ]) {
+  try { await query(statement); }
+  catch(error) { if(!["42P07","42710"].includes(error.code))throw error; }
+ }
  ready=true;
 }
 function clean(value,max){return String(value??"").split("").filter(ch=>ch.charCodeAt(0)>=32&&ch.charCodeAt(0)!==127).join("").trim().replaceAll("  "," ").slice(0,max);}
