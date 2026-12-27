@@ -57,6 +57,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .review-admin-list{display:grid;gap:9px;margin:12px 0 25px}
 .review-admin-item{padding:14px;border:1px solid rgba(255,255,255,.95);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f0ece4);box-shadow:0 7px 15px rgba(67,55,39,.06),inset 0 1px 0 #fff}
 .review-admin-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.review-admin-top b{font-size:12px}.review-admin-stars{color:#bd8420;letter-spacing:1px;font-size:12px}.review-admin-item p{font-size:11px;line-height:1.5;color:#625b50;margin:10px 0}.review-admin-meta{font-size:9px;color:#91887b}.review-admin-actions{display:flex;gap:7px;margin-top:10px}.review-admin-actions button{border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:9px 12px;background:linear-gradient(145deg,#fffefa,#eee9df);font-size:10px;font-weight:800;box-shadow:0 3px 7px rgba(67,55,39,.06)}.review-admin-actions .approve{background:linear-gradient(145deg,#e6efdf,#d5e5ce);color:#3f5b3b}.review-admin-actions .danger{color:#98483e}
+
+/* BSS MONOCHROME ADMIN SYSTEM */
+:root{--bg:#f1efe9;--paper:#fbfaf7;--ink:#292925;--muted:#77746d;--line:#dedbd3;--accent:#393936;--shadow:0 12px 30px rgba(35,34,30,.075)}
+body{background:#f1efe9!important;color:#292925!important}
+.hero,.login,.project-editor,.item,.stat,.review-admin-item,.section-head,.toolbar,.filters,.empty,.loading{background:linear-gradient(145deg,#fffefa,#e9e7e0)!important;color:#292925!important;border-color:rgba(255,255,255,.9)!important;box-shadow:0 8px 22px rgba(35,34,30,.055),inset 0 1px 0 #fff!important}
+.hero{background:linear-gradient(145deg,#e7e5df,#d8d6cf)!important}
+button,.btn,.filter,.review-admin-actions button,.editor-actions button{background:linear-gradient(145deg,#f8f7f3,#e4e2db)!important;color:#33322e!important;border-color:#d8d5cd!important;box-shadow:0 4px 10px rgba(35,34,30,.06)!important}
+button.active,.filter.active,.btn.primary,.login button,.editor-actions #saveProject{background:linear-gradient(145deg,#393936,#22221f)!important;color:#fff!important}
+input,textarea,select{background:#f8f7f3!important;color:#292925!important;border-color:#dedbd3!important}
+.review-admin-stars,.pill,.status,.badge{color:#4a4943!important}
+.review-admin-actions .approve,.review-admin-actions .danger,.danger{background:linear-gradient(145deg,#e9e7e0,#dcdad3)!important;color:#393833!important}
+
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">БСС</div><div><div class="eyebrow">BSS / CONTROL</div><h1>Панель управления</h1></div></div><button class="btn hide" id="logout">Выйти ↗</button></header>
 <section class="login" id="login"><div class="eyebrow">ЗАКРЫТЫЙ ДОСТУП</div><h2>Вход администратора</h2><p>Панель заявок БСС. Доступ только по паролю.</p><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль администратора" required><button>ВОЙТИ В ПАНЕЛЬ →</button></form><div class="error" id="loginError"></div></section>
