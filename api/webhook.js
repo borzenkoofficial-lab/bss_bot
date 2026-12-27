@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import { list, put } from "@vercel/blob";
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
@@ -7,6 +7,7 @@ const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 const WEBHOOK_SETUP_KEY = process.env.WEBHOOK_SETUP_KEY;
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 const API = BOT_TOKEN ? `https://api.telegram.org/bot${BOT_TOKEN}` : null;
+function secureEquals(a,b){const left=Buffer.from(String(a||""));const right=Buffer.from(String(b||""));return left.length===right.length&&timingSafeEqual(left,right);}
 
 const brand = {
   name: "БСС",
@@ -482,10 +483,11 @@ async function handleCallback(query) {
 
 export default async function handler(req, res) {
   if (req.method === "GET" && req.query?.setup) {
-    if (!WEBHOOK_SETUP_KEY || req.query.setup !== WEBHOOK_SETUP_KEY) {
+    if (!WEBHOOK_SETUP_KEY || !secureEquals(req.query.setup, WEBHOOK_SETUP_KEY)) {
       return res.status(403).json({ ok: false, error: "Forbidden" });
     }
     if (!BOT_TOKEN) return res.status(400).json({ ok: false, error: "TELEGRAM_BOT_TOKEN is empty" });
+    if (!WEBHOOK_SECRET) return res.status(503).json({ ok: false, error: "WEBHOOK_SECRET must be configured before setup" });
     try {
       const result = await telegram("setWebhook", {
         url: "https://bss-bot.vercel.app/api/webhook",
@@ -499,18 +501,11 @@ export default async function handler(req, res) {
     }
   }
   if (req.method === "GET") {
-    return res.status(200).json({
-      service: "BSS Telegram bot",
-      status: "deployed",
-      telegramTokenConfigured: Boolean(BOT_TOKEN),
-      adminConfigured: Boolean(ADMIN_CHAT_ID),
-      storageConfigured: Boolean(BLOB_TOKEN),
-      webhookReady: Boolean(BOT_TOKEN && ADMIN_CHAT_ID && BLOB_TOKEN),
-    });
+    return res.status(200).json({ service: "BSS Telegram bot", status: "ok" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
   if (!BOT_TOKEN) return res.status(500).json({ ok: false, error: "BOT_TOKEN is not configured" });
-  if (WEBHOOK_SECRET && req.headers["x-telegram-bot-api-secret-token"] !== WEBHOOK_SECRET) {
+  if (!WEBHOOK_SECRET || !secureEquals(req.headers["x-telegram-bot-api-secret-token"], WEBHOOK_SECRET)) {
     return res.status(403).json({ ok: false, error: "Invalid webhook secret" });
   }
 
