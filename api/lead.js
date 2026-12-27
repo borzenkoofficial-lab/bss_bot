@@ -4,6 +4,33 @@ import { currentCustomer, getSupabaseConfig, query } from "./_db.js";
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
 
+let leadRateTableReady;
+async function ensureLeadRateTable(){
+  if(!leadRateTableReady){
+    leadRateTableReady=query(`create table if not exists public.lead_rate_limits(
+      fingerprint text primary key,
+      window_started_at timestamptz not null default now(),
+      submissions integer not null default 0
+    )`).catch(error=>{leadRateTableReady=null;throw error;});
+  }
+  return leadRateTableReady;
+}
+function leadFingerprint(req,telegramUser){
+  const secret=process.env.BSS_LEAD_RATE_SECRET||process.env.BSS_ADMIN_SESSION_SECRET||BOT_TOKEN||"bss-lead-rate-v1";
+  const identity=telegramUser?.id?("telegram:"+String(telegramUser.id)):("ip:"+String(req.headers["x-real-ip"]||req.headers["x-forwarded-for"]||"unknown").split(",")[0].trim().slice(0,128));
+  return createHmac("sha256",secret).update(identity).digest("hex");
+}
+async function registerLeadSubmission(fingerprint){
+  await ensureLeadRateTable();
+  const result=await query(`insert into public.lead_rate_limits as limits(fingerprint,window_started_at,submissions)
+    values($1,now(),1)
+    on conflict(fingerprint) do update set
+      submissions=case when limits.window_started_at<now()-interval '1 hour' then 1 else limits.submissions+1 end,
+      window_started_at=case when limits.window_started_at<now()-interval '1 hour' then now() else limits.window_started_at end
+    returning submissions`,[fingerprint]);
+  return Number(result.rows[0]?.submissions||0);
+}
+
 async function telegram(method, payload) {
   if (!BOT_TOKEN) return;
   const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
@@ -36,6 +63,7 @@ export default async function handler(req, res) {
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const initData = String(body.initData || "");
+    if (String(body.companyWebsite || "").trim()) return res.status(200).json({ ok: true, id: "" });
     let telegramUser = null;
     if (initData) {
       telegramUser = verifyTelegramUser(initData);
@@ -48,6 +76,8 @@ export default async function handler(req, res) {
     const email = String(body.email || "").trim().slice(0, 120);
     if (!customer || !phone || !service) return res.status(400).json({ ok: false, error: "Заполните имя, телефон и услугу." });
     if (!/^.{5,30}$/.test(phone)) return res.status(400).json({ ok: false, error: "Проверьте номер телефона." });
+    const submissions = await registerLeadSubmission(leadFingerprint(req, telegramUser));
+    if (submissions > 8) return res.status(429).json({ ok: false, error: "Слишком много заявок с этого устройства. Попробуйте позже." });
 
     const user = await currentCustomer(req, res).catch(() => null);
     const id = randomUUID();
