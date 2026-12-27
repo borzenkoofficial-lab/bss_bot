@@ -668,3 +668,7 @@ html,body{background:var(--bss-bg);color:var(--bss-ink)}
 
 /* Portfolio availability feedback */
 .portfolio-load-warning{margin:0 0 12px;padding:11px 13px;border:1px solid #e3e3e3;border-radius:12px;background:#f7f7f7;color:#555;font-size:11px;line-height:1.45}
+
+
+/* Off-screen anti-bot field; remains inaccessible to keyboard and assistive tech */
+.lead-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
