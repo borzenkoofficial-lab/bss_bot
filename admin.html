@@ -57,16 +57,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .review-admin-list{display:grid;gap:9px;margin:12px 0 25px}
 .review-admin-item{padding:14px;border:1px solid rgba(255,255,255,.95);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f0ece4);box-shadow:0 7px 15px rgba(67,55,39,.06),inset 0 1px 0 #fff}
 .review-admin-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.review-admin-top b{font-size:12px}.review-admin-stars{color:#bd8420;letter-spacing:1px;font-size:12px}.review-admin-item p{font-size:11px;line-height:1.5;color:#625b50;margin:10px 0}.review-admin-meta{font-size:9px;color:#91887b}.review-admin-actions{display:flex;gap:7px;margin-top:10px}.review-admin-actions button{border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:9px 12px;background:linear-gradient(145deg,#fffefa,#eee9df);font-size:10px;font-weight:800;box-shadow:0 3px 7px rgba(67,55,39,.06)}.review-admin-actions .approve{background:linear-gradient(145deg,#e6efdf,#d5e5ce);color:#3f5b3b}.review-admin-actions .danger{color:#98483e}
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="/assets/admin-redesign.css?v=20261227"></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">БСС</div><div><div class="eyebrow">BSS / CONTROL</div><h1>Панель управления</h1></div></div><button class="btn hide" id="logout">Выйти ↗</button></header>
 <section class="login" id="login"><div class="eyebrow">ЗАКРЫТЫЙ ДОСТУП</div><h2>Вход администратора</h2><p>Панель заявок БСС. Доступ только по паролю.</p><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль администратора" required><button>ВОЙТИ В ПАНЕЛЬ →</button></form><div class="error" id="loginError"></div></section>
 <main id="dashboard" class="hide">
-<section class="hero"><div class="eyebrow">БСС / ЗАЯВКИ</div><h2>Все обращения<br>в одном месте.</h2><p>Контролируйте новые запросы, фотографии и ход обработки.</p></section>
-<div class="stats"><div class="stat"><b id="total">0</b><span>Всего заявок</span></div><div class="stat"><b id="newCount">0</b><span>Новые</span></div><div class="stat"><b id="activeCount">0</b><span>В работе</span></div></div>
-<div class="toolbar"><h2>Обращения</h2><button class="btn" id="refresh"><svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg> Обновить</button></div>
-<div class="filters" id="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="new">Новые</button><button class="filter" data-filter="in_progress">В работе</button><button class="filter" data-filter="waiting">Ожидают</button><button class="filter" data-filter="done">Завершены</button></div>
-<section class="section-head" style="margin-top:30px"><h2>Портфолио объектов</h2><button class="btn" id="newProject">＋ Добавить объект</button></section>
-<div class="project-editor hide" id="projectEditor">
+  <section class="admin-overview">
+    <section class="hero"><div class="eyebrow">БСС / ЗАЯВКИ</div><h2>Заявки, объекты<br>и отзывы БСС.</h2><p>Рабочая панель команды: входящие обращения, портфолио и обратная связь.</p></section>
+
+    <div class="stats"><div class="stat"><b id="total">0</b><span>Всего заявок</span></div><div class="stat"><b id="newCount">0</b><span>Новые</span></div><div class="stat"><b id="activeCount">0</b><span>В работе</span></div></div>
+
+  </section>
+  <div class="admin-layout">
+    <section class="admin-requests" aria-label="Входящие заявки">
+      <div class="toolbar"><h2>Обращения</h2><button class="btn" id="refresh"><svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg> Обновить</button></div>
+
+      <div class="filters" id="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="new">Новые</button><button class="filter" data-filter="in_progress">В работе</button><button class="filter" data-filter="waiting">Ожидают</button><button class="filter" data-filter="done">Завершены</button></div>
+
+      <div class="list" id="requests"><div class="loading">Загружаем заявки…</div></div>
+</main>
+    </section>
+    <aside class="admin-side">
+      <section class="admin-panel" aria-label="Управление портфолио">
+        <section class="section-head" ><h2>Портфолио объектов</h2><button class="btn" id="newProject">＋ Добавить объект</button></section>
+
+        <div class="project-editor hide" id="projectEditor">
   <div class="editor-head"><div><div class="eyebrow">БСС / ПОРТФОЛИО</div><h2 id="editorTitle">Новый объект</h2></div><button class="icon-btn" id="closeEditor" type="button" aria-label="Закрыть">×</button></div>
   <form id="projectForm">
     <input type="hidden" id="projectId">
@@ -84,10 +98,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <div class="editor-error" id="editorError"></div>
   </form>
 </div>
-<div class="project-admin-list" id="projectList"><div class="loading">Загружаем портфолио…</div></div>
-<section class="section-head" style="margin-top:30px"><h2>Отзывы клиентов</h2><button class="btn" id="refreshReviews" type="button">Обновить</button></section>
-<div class="review-admin-list" id="reviewAdminList"><div class="loading">Загружаем отзывы…</div></div>
-<div class="list" id="requests"><div class="loading">Загружаем заявки…</div></div>
+
+        <div class="project-admin-list" id="projectList"><div class="loading">Загружаем портфолио…</div></div>
+
+      </section>
+      <section class="admin-panel" aria-label="Модерация отзывов">
+        <section class="section-head" ><h2>Отзывы клиентов</h2><button class="btn" id="refreshReviews" type="button">Обновить</button></section>
+
+        <div class="review-admin-list" id="reviewAdminList"><div class="loading">Загружаем отзывы…</div></div>
+
+      </section>
+    </aside>
+  </div>
 </main></div>
 <script>document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
 const $=id=>document.getElementById(id);let requests=[],filter="all";
