@@ -4,9 +4,9 @@ const { Pool } = pg;
 let pool;
 
 export function getPool() {
-  const rawConnectionString = process.env.POSTGRESQL_POSTGRES_URL_NON_POOLING
-    || process.env.POSTGRESQL_POSTGRES_URL
-    || process.env.DATABASE_URL;
+  const rawConnectionString = process.env.POSTGRESQL_POSTGRES_URL
+    || process.env.DATABASE_URL
+    || process.env.POSTGRESQL_POSTGRES_URL_NON_POOLING;
   if (!rawConnectionString) throw new Error("Supabase PostgreSQL connection is not configured.");
   const parsedConnectionString = new URL(rawConnectionString);
   parsedConnectionString.searchParams.delete("sslmode");
@@ -18,8 +18,8 @@ export function getPool() {
     pool = new Pool({
       connectionString,
       ssl: { rejectUnauthorized: false },
-      max: 3,
-      idleTimeoutMillis: 10000,
+      max: 1,
+      idleTimeoutMillis: 5000,
       connectionTimeoutMillis: 8000,
       allowExitOnIdle: true,
     });
