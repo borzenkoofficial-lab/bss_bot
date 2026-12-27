@@ -668,7 +668,7 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 .review-dialog .notice{font-size:10px}
 @media(max-width:380px){#home .review-overview{grid-template-columns:88px 1fr;padding:12px;gap:10px}#home .review-score>b{font-size:27px}#home .review-card{flex-basis:88%}.review-dialog{padding:21px 16px}}
 @media(prefers-reduced-motion:reduce){.review-dialog{animation:none}}
-</style><link rel="stylesheet" href="/assets/bss-redesign.css?v=20261227-mono-system1"></head>
+</style><link rel="stylesheet" href="/assets/bss-redesign.css?v=20261227-mono-system2"></head>
 <body><div class="app">
 <header class="top"><div class="identity"><div class="avatar">БСС</div><div><div class="greeting">Здравствуйте!</div><div class="sub">БСС · Москва и Московская область</div></div></div><div class="top-actions"><button class="round" aria-label="Профиль и контакты" onclick="showScreen('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button></div></header>
 
@@ -877,13 +877,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePhotoViewer();
 function makeProjectCardsInteractive(selector){document.querySelectorAll(selector).forEach((el,i)=>{const title=el.querySelector("h3")?.textContent||"Объект",caseIndex=Number.isInteger(Number(el.dataset.caseIndex))?Number(el.dataset.caseIndex):i;el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label","Подробнее об объекте: "+title);el.setAttribute("aria-haspopup","dialog");el.addEventListener("click",()=>openCase(caseIndex));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCase(caseIndex);}});});}
 makeProjectCardsInteractive("#projects .project-list .project");
 async function loadPublicProjects(){
+  const portfolio=document.querySelector("#projects .project-list");
+  const section=document.getElementById("projects");
   try{
-    const response=await fetch("/api/projects",{cache:"no-store"});
-    if(!response.ok)return;
-    const data=await response.json(),items=Array.isArray(data.projects)?data.projects:[];
+    const response=await fetch("/api/projects",{cache:"no-store",headers:{"accept":"application/json"}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||data.ok!==true)throw new Error(data.error||"Сервис портфолио временно недоступен.");
+    const items=Array.isArray(data.projects)?data.projects:[];
     if(!items.length)return;
-    const portfolio=document.querySelector("#projects .project-list");
     if(portfolio)portfolio.innerHTML="";
+    section?.querySelector(".portfolio-load-warning")?.remove();
     for(const project of items){
       const media=Array.isArray(project.media)?project.media:[];
       const first=media[0];
@@ -892,7 +895,16 @@ async function loadPublicProjects(){
       if(portfolio)portfolio.appendChild(makeCard());
     }
     makeProjectCardsInteractive("#projects .project-list .project.public-project");
-  }catch(error){console.warn("Public portfolio could not be loaded:",error);}
+  }catch(error){
+    console.warn("Public portfolio could not be loaded:",error);
+    if(section&&!section.querySelector(".portfolio-load-warning")){
+      const notice=document.createElement("div");
+      notice.className="portfolio-load-warning";
+      notice.setAttribute("role","status");
+      notice.textContent="Не удалось обновить портфолио. Ниже показаны сохранённые объекты.";
+      section.querySelector(".section-head")?.after(notice);
+    }
+  }
 }
 loadPublicProjects();
 
