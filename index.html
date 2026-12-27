@@ -675,14 +675,26 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <main>
 <section class="screen active" id="home">
 <div class="dispatch-shell">
-<div class="dispatch-card">
-  <div class="dispatch-top">
-    <div><div class="dispatch-kicker"><span class="live-dot"></span> БСС · НА СВЯЗИ</div><div class="dispatch-label">Московское время</div></div>
-    <div class="dispatch-clock" id="moscowClock">--:--:--</div>
+<div class="dispatch-card" aria-label="Московское время и календарь">
+  <div class="dispatch-brandline">
+    <div class="dispatch-kicker"><span class="live-dot" aria-hidden="true"></span><span>БСС · НА СВЯЗИ</span></div>
+    <div class="dispatch-zone">МОСКВА <span>UTC+3</span></div>
   </div>
-  <div class="dispatch-date" id="moscowDate">Загрузка даты…</div>
-  <div class="dispatch-calendar" id="dispatchCalendar" aria-label="Календарь текущей недели"></div>
-  <div class="dispatch-bottom"><span class="pulse-bars"><i></i><i></i><i></i><i></i></span><span>Планируете объект? Мы на связи.</span><span class="dispatch-arrow">↗</span></div>
+  <div class="dispatch-mainline">
+    <div class="dispatch-clock-wrap">
+      <div class="dispatch-label">ТЕКУЩЕЕ ВРЕМЯ</div>
+      <time class="dispatch-clock" id="moscowClock" aria-label="Текущее время в Москве"><span id="moscowClockMain">--:--</span><span class="dispatch-seconds" id="moscowClockSeconds">--</span></time>
+    </div>
+    <div class="dispatch-date-wrap">
+      <div class="dispatch-date" id="moscowDate">Загрузка даты…</div>
+      <div class="dispatch-date-caption">МОСКОВСКОЕ ВРЕМЯ</div>
+    </div>
+  </div>
+  <div class="dispatch-calendar-panel">
+    <div class="dispatch-calendar-head"><span id="dispatchMonth">Текущая неделя</span><span>КАЛЕНДАРЬ</span></div>
+    <div class="dispatch-calendar" id="dispatchCalendar" aria-label="Календарь текущей недели"></div>
+  </div>
+  <div class="dispatch-bottom"><span class="dispatch-bottom-mark"><i></i></span><span>Планируете объект? Мы на связи.</span><span class="dispatch-arrow" aria-hidden="true">↗</span></div>
 </div>
 <section class="trust-strip" aria-label="Формат работы">
 <div><span class="trust-mark">01</span><b>Своя бригада</b><small>Без случайных исполнителей</small></div>
@@ -921,26 +933,44 @@ function showNotice(message,error=false){notice.style.display="block";notice.cla
 function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1100/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.62).split(",")[1]);};img.src=reader.result;};reader.readAsDataURL(file);});}
 form.addEventListener("submit",async e=>{e.preventDefault();notice.style.display="none";submitBtn.disabled=true;submitBtn.querySelector("span").textContent="ОТПРАВЛЯЕМ…";try{const files=Array.from(document.getElementById("photos").files).slice(0,3),photos=[];for(const f of files){if(f.type.startsWith("image/"))photos.push({name:f.name,type:f.type,data:await compressImage(f)});}const payload={initData:tg?.initData||"",customer:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),email:document.getElementById("email").value.trim(),service:document.getElementById("service").value,address:document.getElementById("address").value.trim(),details:[document.getElementById("area").value.trim()?("Площадь / объём: "+document.getElementById("area").value.trim()):"",document.getElementById("details").value.trim()].filter(Boolean).join("\n\n"),photos};const response=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)}),result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось отправить заявку");form.reset();document.getElementById("fileHint").textContent="Фотографии помогут оценить задачу.";showNotice("Заявка "+result.id+" отправлена. Мы свяжемся с вами.");if(customerAuthenticated)loadHistory();if(tg)tg.HapticFeedback?.notificationOccurred("success");}catch(err){showNotice(err.message||"Ошибка отправки. Попробуйте ещё раз.",true);}finally{submitBtn.disabled=false;submitBtn.querySelector("span").textContent="ОТПРАВИТЬ ЗАЯВКУ";}});
 
+const MOSCOW_TZ="Europe/Moscow";
+const moscowPartsFormatter=new Intl.DateTimeFormat("en-GB",{timeZone:MOSCOW_TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+const moscowDateFormatter=new Intl.DateTimeFormat("ru-RU",{timeZone:MOSCOW_TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const moscowMonthFormatter=new Intl.DateTimeFormat("ru-RU",{timeZone:MOSCOW_TZ,month:"long",year:"numeric"});
+const moscowTimeFormatter=new Intl.DateTimeFormat("ru-RU",{timeZone:MOSCOW_TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
 function updateDispatchClock(){
  const now=new Date();
- const time=new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
- const date=new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Moscow",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+ const parts=Object.fromEntries(moscowPartsFormatter.formatToParts(now).filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));
+ const dayKey=parts.year+"-"+String(parts.month).padStart(2,"0")+"-"+String(parts.day).padStart(2,"0");
+ const timeParts=Object.fromEntries(moscowTimeFormatter.formatToParts(now).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+ const main=document.getElementById("moscowClockMain"),seconds=document.getElementById("moscowClockSeconds");
  const clock=document.getElementById("moscowClock"),dateNode=document.getElementById("moscowDate");
- if(clock)clock.textContent=time;
- if(dateNode)dateNode.textContent=date.charAt(0).toUpperCase()+date.slice(1);
+ if(main)main.textContent=(timeParts.hour||"00")+":"+(timeParts.minute||"00");
+ if(seconds)seconds.textContent=timeParts.second||"00";
+ if(clock)clock.setAttribute("datetime",dayKey+"T"+(timeParts.hour||"00")+":"+(timeParts.minute||"00")+":"+(timeParts.second||"00")+"+03:00");
+ if(dateNode){const date=moscowDateFormatter.format(now);dateNode.textContent=date.charAt(0).toUpperCase()+date.slice(1);}
  const calendar=document.getElementById("dispatchCalendar");
- if(calendar&&calendar.dataset.day!==new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now)){
-  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(now).split("-").map(Number);
-  const today=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
-  const day=today.getUTCDay(),mondayOffset=(day+6)%7;
-  const monday=new Date(today);monday.setUTCDate(today.getUTCDate()-mondayOffset);
-  const names=["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
-  calendar.innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setUTCDate(monday.getUTCDate()+i);const active=i===mondayOffset;return '<div class="dispatch-day'+(active?' today':'')+(i>4?' weekend':'')+'"'+(active?' aria-current="date"':'')+'><span>'+names[i]+'</span><b>'+String(d.getUTCDate()).padStart(2,"0")+'</b></div>';}).join("");
-  calendar.dataset.day=parts.map(x=>String(x).padStart(2,"0")).join("-");
- }
+ if(!calendar||calendar.dataset.day===dayKey)return;
+ const today=new Date(Date.UTC(parts.year,parts.month-1,parts.day));
+ const mondayOffset=(today.getUTCDay()+6)%7;
+ const monday=new Date(today);monday.setUTCDate(today.getUTCDate()-mondayOffset);
+ const sunday=new Date(monday);sunday.setUTCDate(monday.getUTCDate()+6);
+ const monthNode=document.getElementById("dispatchMonth");
+ const monthStart=moscowMonthFormatter.format(new Date(Date.UTC(monday.getUTCFullYear(),monday.getUTCMonth(),monday.getUTCDate(),12)));
+ const monthEnd=moscowMonthFormatter.format(new Date(Date.UTC(sunday.getUTCFullYear(),sunday.getUTCMonth(),sunday.getUTCDate(),12)));
+ if(monthNode)monthNode.textContent=monthStart===monthEnd?monthStart:monthStart+" — "+monthEnd;
+ const names=["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
+ calendar.innerHTML=Array.from({length:7},(_,i)=>{
+  const d=new Date(monday);d.setUTCDate(monday.getUTCDate()+i);
+  const active=i===mondayOffset;
+  const date=String(d.getUTCDate()).padStart(2,"0");
+  return '<div class="dispatch-day'+(active?' today':'')+(i>4?' weekend':'')+'"'+(active?' aria-current="date"':'')+'><span>'+names[i]+'</span><b>'+date+'</b></div>';
+ }).join("");
+ calendar.dataset.day=dayKey;
 }
 updateDispatchClock();
-setInterval(updateDispatchClock,1000);
+let dispatchClockTimer=setInterval(updateDispatchClock,1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearInterval(dispatchClockTimer);}else{updateDispatchClock();dispatchClockTimer=setInterval(updateDispatchClock,1000);}});
 </script><script>
 /* BSS reviews: public list + moderated submissions */
 let selectedReviewRating=5;
