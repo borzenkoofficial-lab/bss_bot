@@ -251,3 +251,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .home-case-thumb--empty{display:grid;place-items:center;background:var(--bss-amber)}
 .home-case-placeholder{font-size:13px;font-weight:850;letter-spacing:-.04em;color:#58492e}
+
+
+/* Final fixes: keep the featured photographs visible and remove the navigation shelf */
+#homeFeatured .home-case-thumb{display:block;position:relative;flex:0 0 74px;width:74px;height:64px;min-width:74px;overflow:hidden;border-radius:10px;background:#e6e0d5}
+#homeFeatured .home-case-thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;opacity:1;visibility:visible}
+#homeFeatured .home-case-thumb .home-case-index{z-index:1}
+#homeFeatured .home-case-thumb.photo-unavailable:after{content:"БСС";position:absolute;inset:0;display:grid;place-items:center;color:#625b50;font-size:11px;font-weight:850;background:var(--bss-blue)}
+.bottom{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
