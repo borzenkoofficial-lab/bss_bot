@@ -491,3 +491,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .bss-banner-foot{left:24px;right:24px;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.bss-banner-art b,.bss-banner-orbit,.bss-banner-slab-a,.bss-banner-slab-b,.bss-banner-sweep{animation:none!important}.bss-banner-cta,.bss-banner-cta svg{transition:none!important}}
+
+
+/* Homepage refresh: service illustrations, visible reviews, persistent estimate CTA */
+#home .home-reviews{margin-top:19px;padding:15px;border:1px solid #e5e5e5;border-radius:22px;background:#f7f7f7}
+#home .home-reviews .section-head{align-items:center;margin-bottom:12px}
+#home .home-reviews .section-head h2{font-size:20px}
+#home .home-reviews .section-head .see{padding:8px 10px;border:1px solid #dedede;border-radius:20px;background:#fff;color:#111}
+#home .review-overview{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:11px;border:1px solid #e4e4e4;border-radius:17px;background:#fff;box-shadow:none}
+#home .review-score{min-height:91px;border:0;border-radius:13px;background:#f2f2f2;box-shadow:none}
+#home .review-score>b{font-size:27px;color:#111}
+#home .review-stars{color:#111}
+#home .review-score small{color:#666}
+#home .review-overview-copy>b{font-size:12px;color:#111}
+#home .review-overview-copy>span{font-size:10px;color:#666;line-height:1.45}
+#home .review-overview-copy>button{padding:7px 10px;border-radius:20px;background:#111;color:#fff;font-size:9px}
+#home .review-track-wrap{margin-top:9px}
+#home .review-empty{width:100%;min-height:48px;display:flex;align-items:center;padding:11px 13px;border:1px dashed #cfcfcf;border-radius:14px;background:#fff;color:#555;font-size:10px;line-height:1.45}
+#home .review-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+#home .review-foot>span{font-size:8px;color:#777}
+#home .review-foot button{font-size:9px;color:#111}
+#home .service-grid .service{min-height:174px;padding:13px 12px 14px}
+#home .service-grid .service>div{position:relative;z-index:1;max-width:76%;margin-top:auto}
+#home .service-grid .service h3{margin-top:10px;font-size:18px;line-height:1.04}
+#home .service-grid .service p{font-size:10px;line-height:1.35}
+#home .service-art{position:absolute;top:43px;right:12px;z-index:0;width:62px;height:62px;display:grid;place-items:center;border:1px solid #e5e5e5;border-radius:18px;background:rgba(255,255,255,.92);color:#111;box-shadow:0 5px 13px rgba(0,0,0,.045);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+#home .service-art svg{width:43px;height:43px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#home .service:active .service-art{transform:translateY(-3px) rotate(-4deg) scale(1.04);box-shadow:0 8px 16px rgba(0,0,0,.09)}
+#home .service.soon .service-art{opacity:.55}
+.home-sticky-cta{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(100%,310px);min-height:43px;margin:0 auto 8px;padding:0 16px;border:1px solid #333;border-radius:24px;background:#111;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16);font-size:11px;font-weight:800;letter-spacing:-.01em;transition:transform .2s ease,box-shadow .2s ease}
+.home-sticky-cta svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-sticky-cta:active{transform:scale(.97)}
+.home-sticky-cta[hidden]{display:none!important}
+nav.bottom{display:flex;flex-direction:column;gap:0}
+.app{padding-bottom:165px}
+@media(max-width:370px){
+ #home .home-reviews{padding:12px;border-radius:19px}
+ #home .review-overview{grid-template-columns:70px minmax(0,1fr);gap:9px;padding:9px}
+ #home .review-score{min-height:84px}
+ #home .review-overview-copy>button{font-size:8px;padding:7px 8px}
+ #home .service-grid .service{min-height:160px;padding:11px 10px}
+ #home .service-art{top:42px;right:9px;width:52px;height:52px;border-radius:15px}
+ #home .service-art svg{width:36px;height:36px}
+ #home .service-grid .service>div{max-width:78%}
+ #home .service-grid .service h3{font-size:16px}
+ .home-sticky-cta{width:min(100%,290px);min-height:41px;font-size:10px}
+ .app{padding-bottom:158px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .service-art,.home-sticky-cta{transition:none!important}
+}
