@@ -674,19 +674,6 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 
 <main>
 <section class="screen active" id="home">
-<section class="home-intro" aria-labelledby="homeIntroTitle">
-  <div class="home-intro-copy">
-    <div class="home-intro-label"><strong>БСС</strong><span>Своя команда · Москва и МО</span></div>
-    <h1 id="homeIntroTitle">Демонтаж, полы и отделка <em>напрямую.</em></h1>
-    <p>Укладка ламината, наливные полы и отделка. Своя бригада и инструмент — без посредников.</p>
-    <div class="home-intro-actions">
-      <button type="button" class="home-intro-primary" onclick="showScreen('request')">Обсудить объект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-      <button type="button" class="home-intro-secondary" onclick="showScreen('projects')">Наши работы</button>
-    </div>
-  </div>
-  <div class="home-intro-media" data-photo="shop"><img alt="Реальный объект БСС — отделочные работы" loading="eager"><span>РЕАЛЬНЫЙ ОБЪЕКТ · ОТДЕЛКА</span></div>
-</section>
-
 <div class="dispatch-shell">
 <div class="dispatch-card">
   <div class="dispatch-top">
@@ -824,8 +811,23 @@ main{position:relative;padding-top:5px}.screen{min-height:45vh}.screen.active{an
 <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" onclick="if(event.target===this)closePhotoViewer()"><button class="viewer-close" type="button" aria-label="Закрыть фотографию" onclick="closePhotoViewer()">×</button><button class="viewer-arrow viewer-prev" type="button" aria-label="Предыдущая фотография" onclick="stepPhoto(-1)">‹</button><figure class="viewer-figure"><img id="viewerImage" alt=""><figcaption id="viewerCaption"></figcaption></figure><button class="viewer-arrow viewer-next" type="button" aria-label="Следующая фотография" onclick="stepPhoto(1)">›</button><div class="viewer-count" id="viewerCount"></div></div><div class="case-detail" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceTitle" onclick="if(event.target===this)closeService()"><div class="case-sheet"><button class="case-close" aria-label="Закрыть" onclick="closeService()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="service-visual" id="serviceVisual" aria-hidden="true"></div><div class="eyebrow" id="serviceCategory">БСС / УСЛУГИ</div><h2 id="serviceTitle"></h2><div class="case-facts" id="serviceFacts"></div><p id="serviceDescription"></p><button class="primary" onclick="requestThisService()"><span>Оставить заявку на эту услугу</span><span><svg class="inline-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div></div>
 <script src="/assets/gallery.js"></script>
 <script>
-function hydrateGallery(){document.querySelectorAll("[data-photo]").forEach(card=>{const img=card.querySelector("img");const src=window.BSS_GALLERY?.[card.dataset.photo];if(img&&src)img.src=src;});}
+function hydrateGallery(){
+  document.querySelectorAll("[data-photo]").forEach(card=>{
+    const img=card.querySelector("img");
+    const src=window.BSS_GALLERY?.[card.dataset.photo];
+    if(!img||!src)return;
+    if(img.dataset.galleryHydrated==="true"&&img.src===src)return;
+    img.dataset.galleryHydrated="true";
+    img.decoding="async";
+    img.loading=card.closest("#homeFeatured")?"eager":"lazy";
+    img.src=src;
+    img.addEventListener("error",()=>{img.dataset.galleryError="true";card.classList.add("photo-unavailable");},{once:true});
+    img.addEventListener("load",()=>{card.classList.remove("photo-unavailable");},{once:true});
+  });
+}
 hydrateGallery();
+window.addEventListener("load",hydrateGallery,{once:true});
+window.addEventListener("pageshow",hydrateGallery);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#f5f1e9");tg.setBackgroundColor("#f5f1e9");}catch(e){}}
 
