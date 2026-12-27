@@ -32,14 +32,14 @@ async function loginIsBlocked(fingerprint){
   return Number.isFinite(blockedUntil)&&blockedUntil>Date.now()?blockedUntil:0;
 }
 async function recordLoginFailure(fingerprint){
-  await query(`insert into public.admin_login_attempts(fingerprint,window_started_at,attempts,blocked_until)
+  await query(`insert into public.admin_login_attempts as attempts(fingerprint,window_started_at,attempts,blocked_until)
     values($1,now(),1,null)
     on conflict(fingerprint) do update set
-      attempts=case when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then 1 else public.admin_login_attempts.attempts+1 end,
-      window_started_at=case when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then now() else public.admin_login_attempts.window_started_at end,
+      attempts=case when attempts.window_started_at<now()-interval '15 minutes' then 1 else attempts.attempts+1 end,
+      window_started_at=case when attempts.window_started_at<now()-interval '15 minutes' then now() else attempts.window_started_at end,
       blocked_until=case
-        when public.admin_login_attempts.window_started_at<now()-interval '15 minutes' then null
-        when public.admin_login_attempts.attempts+1>=5 then now()+interval '15 minutes'
+        when attempts.window_started_at<now()-interval '15 minutes' then null
+        when attempts.attempts+1>=5 then now()+interval '15 minutes'
         else null end`,[fingerprint]);
 }
 
