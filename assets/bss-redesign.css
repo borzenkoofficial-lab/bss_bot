@@ -246,7 +246,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .bottom{width:min(720px,100%)}
 }
 @media(prefers-reduced-motion:reduce){.bss-banner-orbit,.bss-banner-sweep{animation:none!important}.bss-banner-cta,.bss-banner-cta svg{transition:none!important}}
-}
 
 .home-case-thumb--empty{display:grid;place-items:center;background:var(--bss-amber)}
 .home-case-placeholder{font-size:13px;font-weight:850;letter-spacing:-.04em;color:#58492e}
@@ -461,8 +460,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .bss-banner-foot{position:absolute;left:18px;right:18px;bottom:13px;display:flex;align-items:center;gap:7px;min-width:0;color:#888;font-size:6px;font-weight:850;letter-spacing:.11em;white-space:nowrap}
 .bss-banner-foot i{width:3px;height:3px;flex:none;border-radius:50%;background:#666}
 @keyframes bssOrbit{to{transform:rotate(360deg)}}
-50%{transform:translateY(-5px)}}
-50%{translate:0 -7px}}
 @keyframes bssBannerSweep{0%,25%{transform:translateX(-65%)}65%,100%{transform:translateX(65%)}}
 
 /* Service arrows: move into a separate glass control above the copy */
@@ -564,3 +561,48 @@ nav.bottom{display:flex;flex-direction:column;gap:0}
  .service-grid .service-topline .mini-tag{max-width:calc(100% - 56px)}
  .service-grid .service h3{padding-right:26px}
 }
+
+
+/* Homepage precision pass: consistent grid, collision-free service cards, responsive hero */
+#home .bss-hero-banner{grid-template-columns:minmax(0,1fr) 92px;gap:8px;min-width:0}
+#home .bss-banner-copy{min-width:0}
+#home .bss-banner-copy h1{max-width:100%;font-size:clamp(23px,6.6vw,32px);overflow-wrap:normal}
+#home .bss-banner-copy p{max-width:100%;font-size:11px}
+#home .bss-banner-art{min-width:0;overflow:hidden}
+#home .bss-banner-orbit{width:92px;height:92px;max-width:100%}
+#home .bss-banner-foot{justify-content:space-between;gap:5px}
+#home .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;align-items:stretch}
+#home .service-grid>.service{grid-column:auto!important;grid-row:auto!important;min-width:0;min-height:178px;height:100%;padding:13px 12px 14px}
+#home .service-grid>.service .service-topline{min-height:60px;align-items:flex-start}
+#home .service-grid>.service .service-art{flex:0 0 56px;width:56px;height:56px}
+#home .service-grid>.service>div{box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-top:auto;padding-right:40px}
+#home .service-grid>.service h3{max-width:100%;margin:8px 0 5px;padding:0;font-size:17px;line-height:1.08;overflow-wrap:anywhere}
+#home .service-grid>.service p{max-width:100%;margin:0;padding:0;font-size:10px;line-height:1.38;overflow-wrap:anywhere}
+#home .service-grid>.service .go{position:absolute;top:auto;right:11px;bottom:11px;z-index:2;width:29px;height:29px;display:grid;place-items:center;border:1px solid #dedede;border-radius:10px;background:#fff;color:#111;box-shadow:0 2px 7px rgba(0,0,0,.045)}
+#home .service-grid>.service .go svg{width:15px;height:15px}
+#home .service-grid>.service.soon .service-art{opacity:.52}
+#home .home-reviews,#home .home-reviews *{min-width:0}
+#home .home-reviews .review-overview{grid-template-columns:78px minmax(0,1fr)}
+#home .home-reviews .review-overview-copy{min-width:0}
+#home .home-reviews .review-foot{flex-wrap:wrap;align-items:flex-start}
+#home .home-case-thumb--empty{background:#f0f0f0!important}
+#home .home-case-placeholder{color:#111}
+@media(max-width:370px){
+ #home .bss-hero-banner{grid-template-columns:minmax(0,1fr) 68px;gap:4px;padding:15px 12px 45px}
+ #home .bss-banner-copy h1{font-size:23px}
+ #home .bss-banner-copy p{font-size:9px}
+ #home .bss-banner-orbit{width:68px;height:68px}
+ #home .bss-banner-foot{font-size:5px;letter-spacing:.07em}
+ #home .service-grid>.service{min-height:182px;padding:11px 10px 13px}
+ #home .service-grid>.service .service-topline{min-height:54px}
+ #home .service-grid>.service .service-art{flex-basis:48px;width:48px;height:48px}
+ #home .service-grid>.service h3{font-size:15px}
+ #home .service-grid>.service p{font-size:9px}
+ #home .home-reviews .review-overview{grid-template-columns:68px minmax(0,1fr);gap:8px}
+}
+@media(min-width:700px){
+ #home .bss-hero-banner{grid-template-columns:minmax(0,1fr) 142px}
+ #home .bss-banner-orbit{width:130px;height:130px}
+ #home .service-grid>.service{min-height:190px}
+}
+@media(prefers-reduced-motion:reduce){#home .service-grid>.service .service-art{transition:none!important}}
